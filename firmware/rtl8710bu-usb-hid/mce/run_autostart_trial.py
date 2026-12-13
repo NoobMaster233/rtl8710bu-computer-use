@@ -68,9 +68,18 @@ def inputs(proof_file,private_file,release=storage,prior_trial=None):
     if expected[unused:0x1ff000]!=b'\xff'*(0x1ff000-unused):raise RuntimeError('Unexpected extra consumed boot pages')
     if prior_trial is not None:
         prior=json.loads(prior_trial.read_text());previous=prior.get('durable_boot_number')
-        if (prior.get('result')not in(PASS,'autonomous_trial_failed_original_and_all_reserved_RAM_recovered') or
+        restored=(prior.get('result')in(PASS,'autonomous_trial_failed_original_and_all_reserved_RAM_recovered')and
+                  all(prior.get(k)for k in('scan_work_restored_verified','high_and_reset_scratch_restored_verified')))
+        fresh=(getattr(release,'VARIANT',None)==21 and prior.get('result')=='v21_fresh_active_readonly_full_baseline_verified'and
+               prior.get('schema')=='RWK_OWNER_ACTIVE_BASELINE_1'and prior.get('original_boot_verified')is True and
+               prior.get('authenticated_STATUS_passed')is True and prior.get('authenticated_boot')==previous and
+               prior.get('authenticated_stability_seconds',0)>=12 and prior.get('active_selector')==release.ACTIVE_SELECTOR and
+               prior.get('source_full_array_sha256')==old.digest(expected)and
+               prior.get('no_old_RAM_restoration_after_replug')is True and
+               all(prior.get(k)is False for k in('RAM_written','borrowed_RAM','Flash_written','eFuse_written','firmware_uploaded','USB_reset_sent','input_sent')))
+        if (not(restored or fresh) or
             prior.get('parent_sha256')!=release.PARENT_SHA or prior.get('candidate_sha256')!=release.CANDIDATE_SHA or
-            prior.get('cleanup_errors') or not all(prior.get(k)for k in('full_array_verified','scan_work_restored_verified','high_and_reset_scratch_restored_verified')) or
+            prior.get('cleanup_errors') or not prior.get('full_array_verified') or
             prior.get('retained_state',{}).get('failures')!=0 or prior.get('retained_state',{}).get('maintenance') or
             not isinstance(previous,int)or not storage_boot<=previous<496):
             raise RuntimeError('Same-image retry requires fully recovered original state and clear crash guard')
@@ -85,7 +94,7 @@ def inputs(proof_file,private_file,release=storage,prior_trial=None):
     return expected,blob,meta,payload,wdpayload,witness,diagnostics.layout(meta)
 def committed_array(before,blob,boot,selector=0xfffffff8,*,base_boot=4):
     if not 0<=base_boot<=boot<=min(base_boot+3,496):raise ValueError('Outside the three admitted autonomous attempts')
-    if selector not in(0xfffffff8,0xffffffe0,0xffffff80,0xfffffe00,0xfffff800,0xffffe000):raise ValueError('Unknown activation selector')
+    if selector not in(0xfffffff8,0xffffffe0,0xffffff80,0xfffffe00,0xfffff800,0xffffe000,0xffff8000):raise ValueError('Unknown activation selector')
     target=bytearray(before);struct.pack_into('<I',target,0x5004,selector)
     for count in range(base_boot+1,boot+1):
         at=0x1e0000+(count-1)*256;target[at:at+12]=owner.record(count,blob[48:64])
@@ -139,7 +148,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',action='store_true');p.add_argument('--storage-proof',type=Path,required=True)
     p.add_argument('--provision-file',type=Path,required=True);p.add_argument('--sustain-seconds',type=float,default=60)
     p.add_argument('--negative-count',type=int,default=1);p.add_argument('--duplicate-count',type=int,default=1)
-    p.add_argument('--release',choices=('guard16','cold17','vfs18','wake19','neutral20','retry21'),default='guard16');p.add_argument('--prior-trial',type=Path);p.add_argument('--resume-trial',type=Path);a=p.parse_args()
+    p.add_argument('--release',choices=('guard16','cold17','vfs18','wake19','neutral20','retry21','channel22'),default='guard16');p.add_argument('--prior-trial',type=Path);p.add_argument('--resume-trial',type=Path)
+    p.add_argument('--recover-only',action='store_true',help='Stop the exact preserved trial and verify/recover reserved RAM, without another runtime check or trigger')
+    a=p.parse_args()
+    if a.recover_only and not a.resume_trial:p.error('--recover-only requires --resume-trial')
     if not a.run:p.error('Explicit --run required for fixed one-bit activation')
     if not 60<=a.sustain_seconds<=900:p.error('Finite sustained acceptance requires60..900seconds')
     if not 1<=a.negative_count<=256 or not 1<=a.duplicate_count<=128:p.error('Finite negative/duplicate counts exceeded')
@@ -154,11 +166,13 @@ def main():
         import install_rtl8710bu_owner_neutral_storage as release
     elif a.release=='retry21':
         import install_rtl8710bu_owner_retry_storage as release
+    elif a.release=='channel22':
+        import install_rtl8710bu_owner_channel_storage as release
     build=release.PARENT;pin=release.PARENT_SHA
     before_selector=getattr(release,'STORED_SELECTOR',0xfffffffc);active_selector=getattr(release,'ACTIVE_SELECTOR',0xfffffff8)
     state_version=getattr(release,'BOOT_STATE_VERSION',1)
     expected,blob,meta,payload,wdpayload,wdwitness,diag_layout=inputs(a.storage_proof,a.provision_file,release,a.prior_trial)
-    if a.resume_trial is not None and a.prior_trial is None:p.error('Resume needs the last complete baseline proof')
+    if a.resume_trial is not None and a.prior_trial is None and not a.recover_only:p.error('Resume needs the last complete baseline proof')
     resumed=resume_inputs(a.resume_trial,expected,pin,release.CANDIDATE_SHA)if a.resume_trial else None
     base_boot=durable_count(expected,blob)
     if a.prior_trial is not None:before_selector=active_selector
@@ -181,11 +195,12 @@ def main():
         if resumed is not None:
             source,(work,high,scratch)=resumed;mce=old.port_identity()
             last=next((e['identity']for e in reversed(source['enumeration_events'])if e.get('identity')),None)
-            if not mce or mce!=last or(mce['vid'],mce['pid'])!=('1784','0008'):raise RuntimeError('Preserved active MCE identity changed before resume')
+            native_recovery=bool(a.recover_only and mce and(mce['vid'],mce['pid'])==('0bda','b711'))
+            if not native_recovery and(not mce or mce!=last or(mce['vid'],mce['pid'])!=('1784','0008')):raise RuntimeError('Preserved active MCE identity changed before resume')
             j.update(initial_usb=source['initial_usb'],initial=source['initial'],resumed_existing_autonomous_trial=str(a.resume_trial),
                 activation_programmed_this_run=False,selector_activation_verified=True,RAM376B_watchdog_reset_trigger_only=False)
             marker=expected[0x1ff000:0x1ff020];cookie=None;triggered=True;j['_trigger']=time.monotonic()
-            phase('resume_existing_autonomous_USB_no_upload_or_reset')
+            phase('recover_preserved_trial_no_upload_reset_or_activation'if a.recover_only else'resume_existing_autonomous_USB_no_upload_or_reset')
         else:
             phase('full_NVM_and_original_owner_preflight');dev=open_native();j['initial_usb']=old.port_identity();j['initial'],marker=old.original_state(dev,out,'initial')
         if resumed is None:
@@ -212,9 +227,14 @@ def main():
                 if now and(now['vid'],now['pid'])==('1784','0008')and now!=j['initial_usb']:mce=now;break
                 time.sleep(.05)
             old.close_old(dev,j);dev=None
-        phase('autonomous_USB_profile_LAN_and_capture');bulk={'passed':False};j['bulk']=bulk;save()
+        phase('autonomous_USB_profile_LAN_and_capture'if not a.recover_only else'recover_only_existing_trial')
+        bulk=source.get('bulk',{'passed':False}).copy()if a.recover_only else{'passed':False};j['bulk']=bulk;save()
         def save_bulk():(out/'bulk-result.json').write_text(json.dumps(bulk,indent=2)+'\n');save()
-        if mce is not None:
+        if a.recover_only:
+            j['recovery_only']=True
+            if not native_recovery:j['emergency_stop']=wire.request_stop(mce)
+            save()
+        elif mce is not None:
             time.sleep(.1)
             try:wire.run(SimpleNamespace(port='1-5',devnum=mce['devnum'],boot_number=base_boot+1,expected_boot_range=(base_boot+1,min(base_boot+3,496)),private_blob=blob,
                 autostart=True,deadline=a.sustain_seconds+20,sustain_seconds=a.sustain_seconds,renew_interval=20,
@@ -252,6 +272,8 @@ def main():
                 raise RuntimeError('Recovered reserved RAM owner provenance differs')
             cookie=dev.read(old.SCAN_COOKIE,16)
             if cookie[:8]!=b'MCSCAN01':raise RuntimeError('Preserved work marker differs; keep RAM')
+            if a.recover_only and(a.resume_trial.parent/'work-cookie.private.bin').is_file():
+                if cookie!=(a.resume_trial.parent/'work-cookie.private.bin').read_bytes():raise RuntimeError('Exact original trial cookie differs; preserve RAM')
             j['recovered_cookie_bound_to_full_NVM_parent_private_boot_and_native_guards']=True
         old.restore_scan_work(dev,work,cookie,True,network_work=True);j['scan_work_restored_verified']=True
         dev.write_ram(old.BASE,high);dev.write_ram(watchdog.SCRATCH,scratch)

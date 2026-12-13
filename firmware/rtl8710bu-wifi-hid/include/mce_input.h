@@ -10,8 +10,8 @@
 #define MCE_INPUT_REFRESH_MS 80u
 #define MCE_INPUT_BATCH_BYTES 384u
 
-/* Opt-in v21 neutral delivery retries. Legacy builds retain their exact ABI
- * and bytecode; only neutral states are resent, never movement or key presses. */
+/* 0: legacy, 1: v21 shared retry counter, 2: v22 independent channel retries.
+ * Only neutral states are resent, never movement or nonzero key presses. */
 #ifndef MCE_NEUTRAL_RETRY
 #define MCE_NEUTRAL_RETRY 0
 #endif
@@ -27,7 +27,9 @@ typedef struct {
     void *user;
     uint32_t now, keyboard_refreshed, mouse_refreshed;
     uint8_t modifiers, first, second, buttons, release_pending;
-#if MCE_NEUTRAL_RETRY
+#if MCE_NEUTRAL_RETRY == 2
+    uint8_t keyboard_neutral_retries, mouse_neutral_retries;
+#elif MCE_NEUTRAL_RETRY == 1
     uint8_t neutral_retries;
 #endif
 } mce_input;

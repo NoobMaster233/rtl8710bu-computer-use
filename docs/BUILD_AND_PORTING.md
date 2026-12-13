@@ -8,9 +8,9 @@ Mbed TLS 固定版本：2.28.10，提交 `2fc8413bfcb51354c8e679141b17b3f1a59425
 
 ## Cortex-M4F 与设备集成
 
-工具链：arm-none-eabi-gcc 12.2.1。Realtek SDK 固定提交 `da1deaab5fec3bb582ab23e38c0110a332ffce03`。源码中的构建脚本采用 SDK 真实 API，并为实卡 ROM2 建立独立导入表。
+工具链：arm-none-eabi-gcc 12.2.1。Realtek SDK 固定提交 [`da1deaab5fec3bb582ab23e38c0110a332ffce03`](https://github.com/pvvx/RTL0B_SDK/commit/da1deaab5fec3bb582ab23e38c0110a332ffce03)。源码中的构建脚本采用 SDK 真实 API，并为实卡 ROM2 建立独立导入表。
 
-当前工程的参考 SDK 构建与实卡集成构建分别保留。实卡构建入口为 `tools/build_scan.py` 的 `--owner-rpc` 分支，以及 MCE 下的 `build_runtime_probe.py --neutral-retry（v21 候选；--neutral-release 为已安装 v20）` 和启动包装器 `build_stage2.py`；各脚本 `--help` 给出准确开关。
+当前工程的参考 SDK 构建与实卡集成构建分别保留。实卡构建入口为 `tools/build_scan.py` 的 `--owner-rpc` 分支，以及 MCE 下的 `build_runtime_probe.py --channel-neutral`（v22 分通道中性补发；`--neutral-retry` 保留 v21 构建，`--neutral-release` 保留 v20 构建） 和启动包装器 `build_stage2.py`；各脚本 `--help` 给出准确开关。
 
 集成构建使用使用者自己持有的原厂 ROM、不可变 App、RTOS 导出和存储布局记录来校验调用。相关脚本中的私有输入路径说明了其格式；原始二进制与设备密钥不随源代码分发。原项目的研究构建记录仍有固定设备的文件名和哈希，移植时应先生成自己的审核记录。
 

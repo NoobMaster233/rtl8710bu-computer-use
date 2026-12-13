@@ -28,8 +28,12 @@ p.add_argument('--cold-vfs-owner',action='store_true',help='Separate v18: execut
 p.add_argument('--sie64-wake-probe',action='store_true',help='Separate offline v19 hypothesis: SIE optional byte64 bit1 and readback; actual descriptor/feature behavior still required')
 p.add_argument('--neutral-release',action='store_true',help='Separate v20: checksummed nonzero MCIR neutral code avoids Windows end-of-stream equality suppression')
 p.add_argument('--neutral-retry',action='store_true',help='Separate v21: resend only neutral states four times at80ms intervals after release')
+p.add_argument('--channel-neutral',action='store_true',help='Separate v22: preserve neutral retries independently for keyboard and mouse')
 p.add_argument('--config-provisioner',action='store_true',help='Separate v13 finite config12B/page commit; preserves original USB and never erases/programs the boot journal')
 args=p.parse_args()
+if args.channel_neutral:
+    args.neutral_retry=True
+    if args.output is None:args.output=HERE/'runtime-v22-owner-channel-neutral'
 if args.neutral_retry:
     args.neutral_release=True
     if args.output is None:args.output=HERE/'runtime-v21-owner-neutral-retry'
@@ -68,7 +72,7 @@ cmd=['arm-none-eabi-gcc','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft',
      str(HERE/'runtime_probe.c'),str(HERE/'mce_codec.c'),'-o',str(elf)]
 if args.sie64_wake_probe:cmd.insert(1,'-DMCE_SIE64_WAKE_PROBE=1')
 cmd.insert(1,'-DMCE_NEUTRAL_MARKER='+('1'if args.neutral_release else'0'))
-cmd.insert(1,'-DMCE_NEUTRAL_RETRY='+('1'if args.neutral_retry else'0'))
+cmd.insert(1,'-DMCE_NEUTRAL_RETRY='+('2'if args.channel_neutral else'1'if args.neutral_retry else'0'))
 if args.hot_reset:cmd.insert(1,'-DMCE_HOT_RESET=1')
 if args.dma_reset:cmd.insert(1,'-DMCE_HOT_RESET=2')
 if args.clear_no_tx_bd:cmd.insert(1,'-DMCE_CLEAR_NO_TX_BD=1')
@@ -262,5 +266,10 @@ if args.neutral_retry:
     manifest['neutral_retry']={'additional_attempts':4,'interval_ms':80,
         'new_input_cancels_remaining_retries':True,'movement_and_nonzero_keys_replayed':False,
         'hardware_verified':False}
+if args.channel_neutral:
+    manifest.update(variant=22,neutral_retry_per_channel=True)
+    manifest['neutral_retry'].update(new_input_cancels_remaining_retries=False,
+        same_channel_input_replaces_only_its_own_retries=True,
+        direct_zero_reports_arm_retries=True,release_pending_channel_mask=True)
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps({k:manifest[k] for k in ('address','bytes','sha256','arm_entry','witness','recovery')},indent=2))

@@ -40,10 +40,10 @@ def main():
     run([sys.executable,MCE/'verify_codec.py','--host-only'])
     run(['cc','-std=gnu11','-O1','-g','-Wall','-Wextra','-Wno-unused-function',
          '-Wno-misleading-indentation','-Wno-unused-but-set-variable','-no-pie','-fsanitize=address,undefined',
-         '-DMCE_NEUTRAL_RETRY=1',*includes,CORE/'tests/test_mce_input.c',CORE/'src/mce_input.c',MCE/'mce_codec.c',
+         '-DMCE_NEUTRAL_RETRY=2','-DMCE_CROSS_CHANNEL_LOSS=1',*includes,CORE/'tests/test_mce_input.c',CORE/'src/mce_input.c',MCE/'mce_codec.c',
          '-o',build/'test_neutral_retry'])
     run([build/'test_neutral_retry'])
-    report={'passed':True,'hardware_access':False,'input_sent':False,'tests':['C/Python encrypted protocol','20000 malformed inputs under ASan/UBSan','RWC2 lifecycle','serialized queue and release','Windows neutral-code vectors','original Linux parser and decoder','1245 adapter and neutral-loss cases']}
+    report={'passed':True,'hardware_access':False,'input_sent':False,'tests':['C/Python encrypted protocol','20000 malformed inputs under ASan/UBSan','RWC2 lifecycle','serialized queue and release','Windows neutral-code vectors','original Linux parser and decoder','1249 adapter and independent-channel neutral-loss cases']}
     report_dir=ROOT/'artifacts/tests';report_dir.mkdir(parents=True,exist_ok=True)
     (report_dir/'portable-result.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

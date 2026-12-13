@@ -26,7 +26,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', required=True)
     parser.add_argument('--expected-boot', type=int, required=True)
-    parser.add_argument('--release', choices=('v20','v21'), default='v20')
+    parser.add_argument('--release', choices=('v20','v21','v22'), default='v22')
     parser.add_argument('--provision-file', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -61,7 +61,10 @@ def main():
         save('final-keyboard-wire.json', run_phase(client, 'keyboard', sleep=lambda n: time.sleep(max(.18,n))))
         keyboard = browser('snapshot')
         save('final-keyboard-browser.json', keyboard)
-        if not keyboard['keyboardPassed']: raise RuntimeError('Real text test failed')
+        pressed=[event['code']for event in keyboard['events']if event['type']=='keydown'and not event['repeat']]
+        if (not keyboard['keyboardPassed'] or pressed!=['KeyW','KeyI','KeyF','KeyI','Minus','KeyT','KeyE','KeyS','KeyT'] or
+            not all(event.get('trusted',True)for event in keyboard['events'])):
+            raise RuntimeError('Real text test failed')
         pointer = browser('prepare', True)
         for index in range(20):
             if not pointer['focus']: raise RuntimeError('Test page lost focus')
@@ -99,6 +102,7 @@ def main():
         if auto['heldKeys'] or len(downs)!=1 or not ups:
             raise RuntimeError('Automatic release not observed')
         result['automatic_hold_ms'] = ups[0]['ms']-downs[0]['ms']
+        if not 100<=result['automatic_hold_ms']<=800:raise RuntimeError('Unexpected automatic hold duration')
         until(17)
         command(KEYBOARD, bytes((2,0,0,0,0,0,0,0)), 500)
         time.sleep(.15)
@@ -106,18 +110,26 @@ def main():
         time.sleep(.35)
         explicit = browser('snapshot')
         if explicit['heldKeys']: raise RuntimeError('Explicit release not observed')
+        explicit_down=[event for event in explicit['events']if event.get('code')=='ShiftLeft'and event['type']=='keydown'and not event['repeat']][-1]
+        explicit_ups=[event for event in explicit['events']if event.get('code')=='ShiftLeft'and event['type']=='keyup'and event['ms']>=explicit_down['ms']]
+        if not explicit_ups:raise RuntimeError('Explicit release event missing')
+        result['explicit_hold_ms']=explicit_ups[0]['ms']-explicit_down['ms']
+        if not 50<=result['explicit_hold_ms']<=400:raise RuntimeError('Explicit release did not precede lease expiry')
         save('final-explicit-release-browser.json', explicit)
         time.sleep(1)
         final = browser('snapshot')
         save('final-demo-browser.json', final)
         if not final['keyboardPassed'] or not final['mousePassed'] or final['heldKeys'] or final['heldButtons']:
             raise RuntimeError('Real input final state failed')
-        result.update(result='Windows_physical_text_mouse_auto_and_explicit_release_passed',
+        result.update(result='Windows_input_verified_recording_pending',
             typed=final['typed'], keyboard=True, mouse=True, automatic_release=True,
             explicit_release=True, held_keys=[], held_buttons=[],
             trusted_input_events=all(e.get('trusted',True) for e in final['events']))
         save('final-demo-result.json', result)
-        print(json.dumps(result, ensure_ascii=False), flush=True)
+    except Exception as error:
+        result.update(result='failed',error=type(error).__name__+': '+str(error))
+        save('final-demo-result.json',result)
+        raise
     finally:
         try:
             command(KEYBOARD, bytes(8))
@@ -127,6 +139,14 @@ def main():
         if recording:
             if recording.wait(timeout=40): raise RuntimeError('Demo recorder failed')
         if record_log: record_log.close()
+    recording_info=json.loads((args.output/'final-demo.mp4.json').read_text())
+    if recording_info.get('inputAPIUsed')is not False or recording_info.get('duration',0)<26:
+        raise RuntimeError('Complete real-window recording receipt required')
+    result.update(result='Windows_physical_text_mouse_auto_and_explicit_release_passed',
+                  recording_complete=True,
+                  recording_sha256=hashlib.sha256((args.output/'final-demo.mp4').read_bytes()).hexdigest())
+    save('final-demo-result.json',result)
+    print(json.dumps(result,ensure_ascii=False),flush=True)
 
 
 if __name__ == '__main__': main()

@@ -8,12 +8,13 @@ import argparse
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--neutral-retry',action='store_true')
+parser.add_argument('--channel-neutral',action='store_true')
 args=parser.parse_args()
-extra=['-DMCE_NEUTRAL_RETRY=1'] if args.neutral_retry else []
+extra=['-DMCE_NEUTRAL_RETRY=2','-DMCE_CROSS_CHANNEL_LOSS=1'] if args.channel_neutral else ['-DMCE_NEUTRAL_RETRY=1'] if args.neutral_retry else []
 
 HERE=Path(__file__).resolve().parents[1]
 CODEC=HERE.parent/'rtl8710bu-usb-hid/mce'
-BUILD=HERE/('build-mce-input-retry' if args.neutral_retry else 'build-mce-input')
+BUILD=HERE/('build-mce-input-channel' if args.channel_neutral else 'build-mce-input-retry' if args.neutral_retry else 'build-mce-input')
 BUILD.mkdir(exist_ok=True)
 assert (CODEC/'build-offline/linux_oracle.c').is_file(), 'Run the codec verifier to prepare pinned Linux source extraction'
 binary=BUILD/'test_mce_input'

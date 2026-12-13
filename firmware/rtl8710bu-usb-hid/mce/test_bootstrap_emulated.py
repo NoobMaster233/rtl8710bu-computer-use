@@ -22,7 +22,7 @@ owner=importlib.util.module_from_spec(spec)
 source=(HERE/'test_runtime_owner_emulated.py').read_text().split('\ncases=[]\n',1)[0]
 exec(compile(source,str(HERE/'test_runtime_owner_emulated.py'),'exec'),owner.__dict__)
 meta=json.loads((owner.BUILD/'manifest.json').read_text());proof=json.loads((owner.BUILD/'owner-emulation-result.json').read_text())
-assert meta.get('autostart_owner') and (meta['variant']in(15,16,17,18)or(meta['variant']==19 and meta.get('sie64_wake_probe'))or(meta['variant']in(20,21) and meta.get('sie64_wake_probe')and meta.get('neutral_release_marker')and(meta['variant']!=21 or meta.get('neutral_delivery_retries')))) and proof['passed'] and proof['case_count']==9 and proof['payload_sha256']==meta['sha256']
+assert meta.get('autostart_owner') and (meta['variant']in(15,16,17,18)or(meta['variant']==19 and meta.get('sie64_wake_probe'))or(meta['variant']in(20,21,22) and meta.get('sie64_wake_probe')and meta.get('neutral_release_marker')and(meta['variant']<21 or meta.get('neutral_delivery_retries'))and(meta['variant']!=22 or meta.get('neutral_retry_per_channel')))) and proof['passed'] and proof['case_count']==9 and proof['payload_sha256']==meta['sha256']
 def state_image():
     version=meta.get('boot_state_version',1);body=struct.pack('<5I',version,1,0,0,1);crc=zlib.crc32(body)
     return struct.pack('<I',0x30425441+version*0x1000000)+body+struct.pack('<II',crc,crc^0xffffffff)

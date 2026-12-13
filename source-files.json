@@ -23,8 +23,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "5062f30506fc22d715640e8d6d912b1fa1ba218486cb0efc6da5100f1ef92ae7",
-      "bytes": 3054
+      "sha256": "de5e7636cc40519ee4bcb6e4b08a9603f935336d29d0cf23cee755dbf5f425f0",
+      "bytes": 3352
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -33,13 +33,13 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "sha256": "942a0173e368c575ca3006ffd90afc43492e124de05557120cf45c54b3b1f1bd",
-      "bytes": 1287
+      "sha256": "8978cb7acf6ab7dcc6591d8fb4e17107c771897210b191c489116c74c0f16733",
+      "bytes": 1521
     },
     {
       "path": "docs/BUILD_AND_PORTING.md",
-      "sha256": "84b64a0a815f8f20369e553a89505ea72027706478c383e15257a537898d8901",
-      "bytes": 1796
+      "sha256": "9a066abfd6c059f25fd786eccd0c05220e58c6f933461c0d7caed06a352092fa",
+      "bytes": 1939
     },
     {
       "path": "docs/DRIVER_MODELS.md",
@@ -53,18 +53,18 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "sha256": "81618efe3c3f00c1d28d536ae650b4722a809cab6e7d4072ec1390b08d5d3237",
-      "bytes": 1606
+      "sha256": "79b68c3de5a4fe5d35da297cba57f0e775eedacd89a39d0bb923e9863fcd27f3",
+      "bytes": 2751
     },
     {
       "path": "export-manifest.json",
-      "sha256": "51e356f5892487871b5a6f1a3c3e41fdefc014477cce3831e5ffca98db3cc790",
-      "bytes": 32253
+      "sha256": "5d2e577752aad78bc842fd17d07aa586066837c6080c992ccdba5415500a1be0",
+      "bytes": 33950
     },
     {
       "path": "firmware/rtl8710bu-boot/owner-autostart/build_stage2.py",
-      "sha256": "26474aa3e4349daf61c0dc9c1fb5de3d9d13f402646bc88caff8036477a3b2b2",
-      "bytes": 5760
+      "sha256": "09af8bf659be74cfcc9ed2cde056259e347ada8e6745a3f24c23e8872f8d0ae6",
+      "bytes": 5827
     },
     {
       "path": "firmware/rtl8710bu-boot/owner-autostart/stage2.c",
@@ -73,8 +73,8 @@
     },
     {
       "path": "firmware/rtl8710bu-boot/owner-autostart/test_boot_emulated.py",
-      "sha256": "e64c14631e6fd5ae1377953cee4fbc96e57eb6d5746c4d41b57134654b26f1c5",
-      "bytes": 9611
+      "sha256": "9326edc2dadba648e292ed724efc2bcb8ba2d9fe853756bd3762e6fafd20bfc4",
+      "bytes": 10178
     },
     {
       "path": "firmware/rtl8710bu-boot/resident-migration/build_stage2.py",
@@ -153,8 +153,8 @@
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/build_runtime_probe.py",
-      "sha256": "2414d8b252b9966fa516abcd084f75069eea54d798f1b20d55598f03994d4eb0",
-      "bytes": 23555
+      "sha256": "47e0e31192bc4135181565b090cca0cef51153ec44f07b094aab0e0c11452c8f",
+      "bytes": 24169
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/check_bulk_trial.py",
@@ -233,8 +233,8 @@
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/owner_lan_trial.py",
-      "sha256": "5f9c2c9e47e5ec14edc25d51a5399f27f5c2a84a561f02b35e65afdc835a7e44",
-      "bytes": 20192
+      "sha256": "c32441f0bb7069261e63cfdd6d076af3b64e0e8cf99c4d478c334757658567f8",
+      "bytes": 21509
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/owner_linux_oracle.c",
@@ -272,9 +272,34 @@
       "bytes": 1528
     },
     {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v21-source/build_runtime_probe.py",
+      "sha256": "2414d8b252b9966fa516abcd084f75069eea54d798f1b20d55598f03994d4eb0",
+      "bytes": 23555
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v21-source/build_stage2.py",
+      "sha256": "26474aa3e4349daf61c0dc9c1fb5de3d9d13f402646bc88caff8036477a3b2b2",
+      "bytes": 5760
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v21-source/manifest.json",
+      "sha256": "5d6c40e30d84306052bc884aeebabfe8aa9fb9dfab7bde19ce90440860d339c5",
+      "bytes": 932
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v21-source/mce_input.c",
+      "sha256": "da57557d7510e7948836e313e17ccee5957917983ae2888f7b1b264c01a494f7",
+      "bytes": 4770
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v21-source/mce_input.h",
+      "sha256": "3126fdf0d417948d9f8e0d5b84c4042d98f9d231833a2b8de986b4854d717c7d",
+      "bytes": 1808
+    },
+    {
       "path": "firmware/rtl8710bu-usb-hid/mce/run_autostart_trial.py",
-      "sha256": "f007a84eaafc7dce7a8fd0e3618ccfaec68ca91b67c0738b6359f0e10ec0d366",
-      "bytes": 22546
+      "sha256": "a64b232ed16bae0887a8850b2d450a01fe261cb443b8d0a116f9754886475711",
+      "bytes": 24580
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/run_config_provision.py",
@@ -343,8 +368,8 @@
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/start_autonomous_owner.py",
-      "sha256": "b725bf2cd3e129e49178c641b0e4ad2ce8b005a4b4fc5086b7c0f193126bcd15",
-      "bytes": 10351
+      "sha256": "cdcc38b113a1c5eb8b3054e2f9f0121026f23190b12bcfcfa6c5c646af6312f2",
+      "bytes": 10471
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/test_autostart_host.py",
@@ -353,8 +378,8 @@
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/test_bootstrap_emulated.py",
-      "sha256": "e47c59cf428a6241142f991cdbfee9bd0a2ac7fdb24edbacc5635b6c2e490605",
-      "bytes": 8557
+      "sha256": "17fe699841c8a33402e40e74806ff3795147e26dc1d551522fdfa78f68bd6027",
+      "bytes": 8624
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/test_bulk_framing.py",
@@ -437,6 +462,11 @@
       "bytes": 1803
     },
     {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_stop_stream.py",
+      "sha256": "84a0eaca1c5c16d7884a08ecfdbce10d0bcd8b2613d3849b0b8289870c28cc86",
+      "bytes": 2943
+    },
+    {
       "path": "firmware/rtl8710bu-usb-hid/mce/test_wire_guard.py",
       "sha256": "5c20876c1292102e181c836a91357df09a2ddcca14c08adcd00ec6edda50d25b",
       "bytes": 7541
@@ -483,8 +513,8 @@
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/include/mce_input.h",
-      "sha256": "3126fdf0d417948d9f8e0d5b84c4042d98f9d231833a2b8de986b4854d717c7d",
-      "bytes": 1808
+      "sha256": "29774cca95c1ae29a7d5ea0c65f8dc7e6a06026907861b5969f9af40c041ffcf",
+      "bytes": 1899
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/include/network_crypto_config.h",
@@ -558,8 +588,8 @@
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/src/mce_input.c",
-      "sha256": "da57557d7510e7948836e313e17ccee5957917983ae2888f7b1b264c01a494f7",
-      "bytes": 4770
+      "sha256": "c87e04c3d818103889400bc1c91ee505113530edc2d7bf875959b39a3bf2e2a1",
+      "bytes": 6226
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/src/nonce_counter.c",
@@ -688,8 +718,8 @@
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/tests/test_mce_input.c",
-      "sha256": "3e99ddc8305b2959b931c26012eda29cdfa0f7f0d479f3f8f5435c4c5d9fe51f",
-      "bytes": 8674
+      "sha256": "11857d2e16f83ac814b84fa6c7304a1407f55bf84c47afdbb5b5d0952fa74689",
+      "bytes": 10606
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/tests/test_nonce_counter.py",
@@ -783,8 +813,8 @@
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/tools/test_mce_input.py",
-      "sha256": "f1e4cdc7bb31a6a2f42fded6eb190f8d721a00075728248aebf23cc6762c05ec",
-      "bytes": 2358
+      "sha256": "d56a9f5400cb83dc572b353db1deb40718db29597f5aaf09bde17b6d1f3bb631",
+      "bytes": 2558
     },
     {
       "path": "firmware/rtl8710bu-wifi-hid/tools/test_nonce_counter.py",
@@ -873,13 +903,18 @@
     },
     {
       "path": "scripts/capture_windows_final_acceptance.py",
-      "sha256": "e0dd84451d122d7eb309754bcdabf49078b80fa7385f2907b28adde7417fed13",
-      "bytes": 6582
+      "sha256": "1d10ab1db965f99476c37ff47aa76ff7e9dfceb7f85c2f81eb1a336b814905a1",
+      "bytes": 8247
     },
     {
       "path": "scripts/check_rtl8710bu_kernel_mac.py",
       "sha256": "c8b77634ff4339933489628401a25186d4375469fe4aec4ad75d7f31f24847dc",
       "bytes": 10154
+    },
+    {
+      "path": "scripts/check_rtl8710bu_owner_active_baseline.py",
+      "sha256": "54a8fe1d0bf66a7fb7fd0009c460146f89e2288f4c32c7d4cf5c601cb2411833",
+      "bytes": 8404
     },
     {
       "path": "scripts/check_rtl8710bu_owner_neutral_baseline.py",
@@ -948,8 +983,8 @@
     },
     {
       "path": "scripts/check_windows_release_stability.py",
-      "sha256": "9b46899b00b8ccbf7f80499f54d0181359fbe4511a724d214a35c05435de2618",
-      "bytes": 4586
+      "sha256": "24a925ae1914b12450e9b1b4a853e850ae03452c763dc20b5a25fb057a17d212",
+      "bytes": 4936
     },
     {
       "path": "scripts/inspect_realtek_cdrom.py",
@@ -975,6 +1010,11 @@
       "path": "scripts/install_rtl8710bu_owner_bank_c.py",
       "sha256": "518cefa3ef05398552e9227229f851cb35f443a3e07027c2d53aaca81273ae60",
       "bytes": 13422
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_channel_storage.py",
+      "sha256": "24b3e23e943a91c41b91e65ecc41ea344948cfd09abb05316d999e0a7b1d9104",
+      "bytes": 10085
     },
     {
       "path": "scripts/install_rtl8710bu_owner_cold_storage.py",
@@ -1048,8 +1088,8 @@
     },
     {
       "path": "scripts/rtl8710bu_selector.py",
-      "sha256": "45bcea4af38071eb32c19453d037ddccf2fae9baf1d2dd4a69270b5781e1b9ba",
-      "bytes": 2017
+      "sha256": "407594199cbc896e3c1d281fb4dd3a08d3e885364f9a0b85e5f069ac4ea1b6bc",
+      "bytes": 2084
     },
     {
       "path": "scripts/rtl8710bu_transport.py",
@@ -1065,6 +1105,16 @@
       "path": "scripts/serve_windows_acceptance.py",
       "sha256": "d13d92cc33faa759e5e6c659abe268d9c4e803a59a7765d7989492a81210ee4a",
       "bytes": 1137
+    },
+    {
+      "path": "scripts/test_rtl8710bu_active_baseline.py",
+      "sha256": "26547665738231596a80d080323ed4d929fc3d5b5a7467036e9ae01c9bfafa83",
+      "bytes": 3479
+    },
+    {
+      "path": "scripts/test_rtl8710bu_channel_upgrade.py",
+      "sha256": "d88a28fe233634214ee3f372a0e7326e028b3d8c4d8c95f0276b7bf2963b204d",
+      "bytes": 4539
     },
     {
       "path": "scripts/test_rtl8710bu_flash.py",
@@ -1103,8 +1153,8 @@
     },
     {
       "path": "tools/check_portable.py",
-      "sha256": "583b40f50c1cbb341ffae8c91b3ecbd9b22e59dacb74e4e0a4f35f54e05a2843",
-      "bytes": 3225
+      "sha256": "b2bcd06b6674eddac6cfd71e11d2a42dc1ade3e59aa4b60a80af0e57c46d17a5",
+      "bytes": 3274
     }
   ]
 }

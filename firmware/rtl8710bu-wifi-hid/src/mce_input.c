@@ -13,7 +13,9 @@ void mce_input_init(mce_input *s, mce_input_enqueue enqueue, void *user)
     if (!s) return;
     s->enqueue=enqueue;s->user=user;s->now=0;s->keyboard_refreshed=0;s->mouse_refreshed=0;
     s->modifiers=0;s->first=0;s->second=0;s->buttons=0;s->release_pending=0;
-#if MCE_NEUTRAL_RETRY
+#if MCE_NEUTRAL_RETRY == 2
+    s->keyboard_neutral_retries=0;s->mouse_neutral_retries=0;
+#elif MCE_NEUTRAL_RETRY == 1
     s->neutral_retries=0;
 #endif
 }
@@ -24,12 +26,30 @@ static int flush_release(mce_input *s)
     int first,second,result;
     if (!s) return MCE_INPUT_EINVAL;
     if (!s->release_pending) return 0;
+#if MCE_NEUTRAL_RETRY == 2
+    first=second=0;
+    if (s->release_pending&1u) {
+        first=mce_mcir2_keyboard2(0,0,0,bytes,sizeof(bytes));
+        if (first<0) return MCE_INPUT_EINVAL;
+    }
+    if (s->release_pending&2u) {
+        second=mce_mcir2_mouse(0,0,0,bytes+first,sizeof(bytes)-(size_t)first);
+        if (second<0) return MCE_INPUT_EINVAL;
+    }
+    result=queue(s,bytes,(size_t)(first+second));
+    if (!result) {
+        if (s->release_pending&1u) s->keyboard_refreshed=s->now;
+        if (s->release_pending&2u) s->mouse_refreshed=s->now;
+        s->release_pending=0;
+    }
+#else
     first=mce_mcir2_keyboard2(0,0,0,bytes,sizeof(bytes));
     if (first<0) return MCE_INPUT_EINVAL;
     second=mce_mcir2_mouse(0,0,0,bytes+first,sizeof(bytes)-(size_t)first);
     if (second<0) return MCE_INPUT_EINVAL;
     result=queue(s,bytes,(size_t)(first+second));
     if (!result) {s->release_pending=0;s->keyboard_refreshed=s->now;s->mouse_refreshed=s->now;}
+#endif
     return result;
 }
 
@@ -37,7 +57,10 @@ int mce_input_release(mce_input *s)
 {
     if (!s) return MCE_INPUT_EINVAL;
     s->modifiers=0;s->first=0;s->second=0;s->buttons=0;s->release_pending=1;
-#if MCE_NEUTRAL_RETRY
+#if MCE_NEUTRAL_RETRY == 2
+    s->release_pending=3;
+    s->keyboard_neutral_retries=4;s->mouse_neutral_retries=4;
+#elif MCE_NEUTRAL_RETRY == 1
     s->neutral_retries=4;
 #endif
     return flush_release(s);
@@ -67,7 +90,9 @@ int mce_input_keyboard(mce_input *s,const uint8_t *report,size_t length)
     result=queue(s,bytes,(size_t)encoded);
     if (!result) {
         s->modifiers=mods;s->first=first;s->second=second;s->keyboard_refreshed=s->now;
-#if MCE_NEUTRAL_RETRY
+#if MCE_NEUTRAL_RETRY == 2
+        s->keyboard_neutral_retries=(mods || first || second)?0:4;
+#elif MCE_NEUTRAL_RETRY == 1
         s->neutral_retries=0;
 #endif
     }
@@ -95,7 +120,9 @@ int mce_input_mouse(mce_input *s,const uint8_t *report,size_t length)
     result=queue(s,bytes,used);
     if (!result) {
         s->buttons=report[0];s->mouse_refreshed=s->now;
-#if MCE_NEUTRAL_RETRY
+#if MCE_NEUTRAL_RETRY == 2
+        s->mouse_neutral_retries=report[0]?0:4;
+#elif MCE_NEUTRAL_RETRY == 1
         s->neutral_retries=0;
 #endif
     }
@@ -109,7 +136,16 @@ int mce_input_poll(mce_input *s,uint32_t now_ms)
     int encoded,result,keyboard_due,mouse_due;
     if (!s) return MCE_INPUT_EINVAL;
     s->now=now_ms;
-#if MCE_NEUTRAL_RETRY
+#if MCE_NEUTRAL_RETRY == 2
+    if (!(s->release_pending&1u) && s->keyboard_neutral_retries &&
+            (uint32_t)(now_ms-s->keyboard_refreshed)>=MCE_INPUT_REFRESH_MS) {
+        s->release_pending|=1u;s->keyboard_neutral_retries--;
+    }
+    if (!(s->release_pending&2u) && s->mouse_neutral_retries &&
+            (uint32_t)(now_ms-s->mouse_refreshed)>=MCE_INPUT_REFRESH_MS) {
+        s->release_pending|=2u;s->mouse_neutral_retries--;
+    }
+#elif MCE_NEUTRAL_RETRY == 1
     if (!s->release_pending && s->neutral_retries &&
             (uint32_t)(now_ms-s->keyboard_refreshed)>=MCE_INPUT_REFRESH_MS) {
         s->release_pending=1;

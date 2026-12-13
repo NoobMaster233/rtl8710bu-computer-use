@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded v21 release checks through the real dongle and dedicated Windows tab."""
+"""Bounded v22 release checks through the real dongle and dedicated Windows tab."""
 import argparse
 from datetime import datetime,timezone
 import hashlib
@@ -13,9 +13,9 @@ import time
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'firmware/rtl8710bu-wifi-hid/tools'))
-from rwkctl import Client,KEYBOARD,RELEASE
+from rwkctl import Client,KEYBOARD,MOUSE,RELEASE
 
-PIN='024b7aee90ad8da7adf3c18549b844fcb22b34309f86eac1380368ded8e7415c'
+PIN='a04ab0ef2b1ee9af7bd975fcbd1449eb6d58c57601bd3f9ac3199b536a0f9aa4'
 
 
 def main():
@@ -31,11 +31,11 @@ def main():
     proof=json.loads(a.firmware_proof.read_text())
     if (proof.get('parent_sha256')!=PIN or not proof.get('full_array_verified') or proof.get('cleanup_errors') or
         proof.get('result')!='autonomous_Flash_boot_LAN_USB_capture_maintenance_and_full_recovery_verified'):
-        raise SystemExit('Successful installed v21 full-array acceptance required')
+        raise SystemExit('Successful installed v22 full-array acceptance required')
     a.output.mkdir(parents=True,exist_ok=True)
     blob=a.provision_file.read_bytes()
     client=Client(a.host,struct.unpack_from('<H',blob,14)[0],blob[16:48])
-    report={'utc':datetime.now(timezone.utc).isoformat(),'release':'v21','parent_sha256':PIN,
+    report={'utc':datetime.now(timezone.utc).isoformat(),'release':'v22','parent_sha256':PIN,
             'boot':a.expected_boot,'trials':[],'all_released':False,'result':'in_progress'}
     def save():(a.output/'release-stability.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     def browser(action):
@@ -61,21 +61,29 @@ def main():
             command(KEYBOARD,bytes((0,0,4,0,0,0,0,0)));time.sleep(.06);command(RELEASE)
             gap=(0,.2,.8,1.5,.35)[trial%5];time.sleep(gap)
             command(KEYBOARD,bytes((2,0,0,0,0,0,0,0)),300)
-            time.sleep(.85)
+            cross_channel=(trial%3==2)
+            if cross_channel:
+                time.sleep(.36)
+                command(MOUSE,bytes((0,0,0)))
+                time.sleep(.49)
+            else:time.sleep(.85)
             observed=browser('snapshot')  # No controller-side release or STATUS before this observation.
             keys=[e for e in observed['events']if e.get('code')=='ShiftLeft']
             downs=[e for e in keys if e['type']=='keydown'and not e['repeat']]
             ups=[e for e in keys if e['type']=='keyup']
-            released=not observed['heldKeys']and not observed['heldButtons']and len(downs)==1 and bool(ups)
+            hold_ms=ups[0]['ms']-downs[0]['ms']if downs and ups else None
+            released=(not observed['heldKeys']and not observed['heldButtons']and len(downs)==1 and
+                      hold_ms is not None and 100<=hold_ms<=800)
             row={'trial':trial,'idle_gap_seconds':gap,'released':released,
-                 'hold_ms':ups[0]['ms']-downs[0]['ms']if downs and ups else None,
+                 'neutral_mouse_after_360ms':cross_channel,
+                 'hold_ms':hold_ms,
                  'trusted':all(e.get('trusted',False)for e in keys)}
             report['trials'].append(row)
             (a.output/f'trial-{trial:02}-browser.json').write_text(json.dumps(observed,ensure_ascii=False,indent=2)+'\n')
             save();print(json.dumps(row),flush=True)
-            if not released or not row['trusted']:raise RuntimeError('Release did not reach Windows in this trial')
+            if not released or not row['trusted']:raise RuntimeError('Unexpected Windows key state or hold duration in this trial')
             command(RELEASE);time.sleep(.1)
-        report.update(all_released=True,result='v21_Windows_neutral_delivery_stable')
+        report.update(all_released=True,result='v22_Windows_neutral_delivery_stable')
     except Exception as error:
         report.update(result='failed',error=str(error));raise
     finally:

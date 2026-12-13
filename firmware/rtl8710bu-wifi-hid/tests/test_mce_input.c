@@ -49,7 +49,11 @@ int main(void)
         assert(input.keys[BTN_LEFT]==!!(b&1) && input.keys[BTN_RIGHT]==!!(b&2));
         unsigned count=queue_calls;
         assert(mce_input_poll(&s,79)==0 && queue_calls==count);
+#if MCE_NEUTRAL_RETRY == 2
+        assert(mce_input_poll(&s,80)==0 && queue_calls==count+1u);
+#else
         assert(mce_input_poll(&s,80)==0 && queue_calls==count+(b?1u:0u));
+#endif
         assert(input.rel[REL_X]==moves[x] && input.rel[REL_Y]==moves[y]);
         adapter_cases++;
     }
@@ -125,7 +129,12 @@ int main(void)
         drop_batches=lost;assert(!mce_input_release(&s));
         assert(input.keys[kbd_keycodes[4]]);
         for (unsigned now=1;now<=400;now++) assert(!mce_input_poll(&s,now));
-        assert(!input.keys[kbd_keycodes[4]] && !s.neutral_retries && !s.release_pending);
+        assert(!input.keys[kbd_keycodes[4]] && !s.release_pending);
+#if MCE_NEUTRAL_RETRY == 2
+        assert(!s.keyboard_neutral_retries && !s.mouse_neutral_retries);
+#else
+        assert(!s.neutral_retries);
+#endif
         assert(!input.rel[REL_X] && !input.rel[REL_Y]);adapter_cases++;
     }
     /* Backpressure preserves a scheduled retry instead of using it up. */
@@ -152,6 +161,31 @@ int main(void)
     drop_batches=1;assert(!mce_input_release(&s));assert(!mce_input_poll(&s,0x3fu));
     assert(input.keys[kbd_keycodes[4]]);assert(!mce_input_poll(&s,0x40u));
     assert(!input.keys[kbd_keycodes[4]]);adapter_cases++;
+#endif
+#ifdef MCE_CROSS_CHANNEL_LOSS
+    /* A mouse action must not cancel delivery of a lost keyboard release. */
+    begin(&s);assert(!mce_input_keyboard(&s,key,8));drop_batches=1;assert(!mce_input_release(&s));
+    assert(!mce_input_poll(&s,40));assert(!mce_input_mouse(&s,mouse,3));
+    for(unsigned now=41;now<=400;now++)assert(!mce_input_poll(&s,now));
+    assert(!input.keys[kbd_keycodes[4]] && input.keys[BTN_LEFT]);
+    assert(input.rel[REL_X]==10 && input.rel[REL_Y]==20);adapter_cases++;
+    /* Symmetric loss: a new key must not cancel an old mouse release. */
+    begin(&s);assert(!mce_input_mouse(&s,mouse,3));drop_batches=1;assert(!mce_input_release(&s));
+    assert(!mce_input_poll(&s,40));assert(!mce_input_keyboard(&s,key,8));
+    for(unsigned now=41;now<=400;now++)assert(!mce_input_poll(&s,now));
+    assert(input.keys[kbd_keycodes[4]] && !input.keys[BTN_LEFT]);
+    assert(input.rel[REL_X]==10 && input.rel[REL_Y]==20);adapter_cases++;
+    /* Direct zero keyboard reports also own a bounded neutral retry train. */
+    uint8_t zero_key[8]={0},zero_mouse[3]={0,3,4};
+    begin(&s);assert(!mce_input_keyboard(&s,key,8));drop_batches=1;
+    assert(!mce_input_keyboard(&s,zero_key,8));
+    for(unsigned now=1;now<=400;now++)assert(!mce_input_poll(&s,now));
+    assert(!input.keys[kbd_keycodes[4]]);adapter_cases++;
+    /* A dropped button-release movement is not replayed by the neutral retry. */
+    begin(&s);assert(!mce_input_mouse(&s,mouse,3));drop_batches=1;
+    assert(!mce_input_mouse(&s,zero_mouse,3));
+    for(unsigned now=1;now<=400;now++)assert(!mce_input_poll(&s,now));
+    assert(!input.keys[BTN_LEFT] && input.rel[REL_X]==10 && input.rel[REL_Y]==20);adapter_cases++;
 #endif
     printf("{\"passed\":true,\"adapter_cases\":%u,\"linux_reference\":true,\"actual_input\":false}\n",adapter_cases);
     return 0;

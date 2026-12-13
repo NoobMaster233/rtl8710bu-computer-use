@@ -202,6 +202,12 @@ def run(args,result,save):
                 command(MOUSE,bytes((0,3,254)));time.sleep(.05)
                 command(MOUSE,bytes((0,253,2)));command(RELEASE);time.sleep(.15)
                 result['sustained_sessions_verified']=session
+            # v21 continues sending neutral states for4*80ms after RELEASE.
+            # Keep the single capture reader alive through that bounded tail
+            # before switching this endpoint back to diagnostic exchanges.
+            # These packets belong in the recorded input stream and decoder.
+            result['post_release_capture_tail_seconds']=.45;save()
+            time.sleep(.45)
             client.close();client=None;stop.set();worker.join(1)
             if worker.is_alive():raise RuntimeError('USB capture did not stop; no concurrent control transfer allowed')
             worker=None
@@ -254,10 +260,24 @@ def request_stop(ident):
             if dev.is_kernel_driver_active(0):dev.detach_kernel_driver(0)
             usb.util.claim_interface(dev,0)
             try:
+                # A failed diagnostic may leave neutral samples and its reply
+                # ahead of DONE. Drain the existing stream while the owner
+                # still runs; no reset or RAM/NVM operation is involved.
+                result['pending_packets_drained']=0
+                until=time.monotonic()+2.;quiet_since=time.monotonic()
+                while time.monotonic()<until and result['pending_packets_drained']<128:
+                    try:
+                        dev.read(0x82,512,timeout=100)
+                        result['pending_packets_drained']+=1;quiet_since=time.monotonic()
+                    except usb.core.USBTimeoutError:
+                        if time.monotonic()-quiet_since>=.4:break
                 dev.write(3,b'DONE',timeout=500);result['requested']=True
-                # Any outstanding input data is already released by DONE.
-                for _ in range(6):
-                    answer=bytes(dev.read(0x82,512,timeout=100))
+                # Quiet gaps between neutral resends are normal. Only the
+                # exact acknowledgement ends this bounded receive phase.
+                until=time.monotonic()+4.
+                while time.monotonic()<until:
+                    try:answer=bytes(dev.read(0x82,512,timeout=100))
+                    except usb.core.USBTimeoutError:continue
                     if answer==b'DONE':result['acknowledged']=True;break
             finally:
                 try:usb.util.release_interface(dev,0)

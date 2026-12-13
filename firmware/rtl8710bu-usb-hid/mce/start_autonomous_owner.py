@@ -40,7 +40,7 @@ def checked_prefix(dev,expected):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',action='store_true')
     for name in('storage-proof','prior-trial','successful-proof','provision-file'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--seconds',type=int,default=600);p.add_argument('--release',choices=('vfs18','wake19','neutral20','retry21'),default='vfs18');a=p.parse_args()
+    p.add_argument('--seconds',type=int,default=600);p.add_argument('--release',choices=('vfs18','wake19','neutral20','retry21','channel22'),default='vfs18');a=p.parse_args()
     if not a.run:p.error('Explicit --run required')
     if not 30<=a.seconds<=1800:p.error('Finite status-only observation must be30..1800seconds')
     selected_release=release
@@ -50,6 +50,8 @@ def main():
         import install_rtl8710bu_owner_neutral_storage as selected_release
     elif a.release=='retry21':
         import install_rtl8710bu_owner_retry_storage as selected_release
+    elif a.release=='channel22':
+        import install_rtl8710bu_owner_channel_storage as selected_release
     success=require_success(a.successful_proof,selected_release.PARENT_SHA,selected_release.CANDIDATE_SHA)
     expected,blob,meta,payload,trigger,witness,layout=boot.inputs(a.storage_proof,a.provision_file,selected_release,a.prior_trial)
     previous=json.loads(a.prior_trial.read_text());base=boot.durable_count(expected,blob)

@@ -19,7 +19,7 @@ def main():
     flash=(ROOT/'research/realtek-usb-wifi/live/20261210T051358070028Z-native-capture/mapped-flash-prefix-00200000-pass1.private.bin').read_bytes()
     if sha(flash)!=ORIGINAL:raise RuntimeError('Actual original2MiB backup required')
     meta=json.loads((a.parent/'manifest.json').read_text());parent=(a.parent/'runtime_probe.bin').read_bytes()
-    if not meta.get('autostart_owner') or not(meta['variant']in(15,16,17,18)or(meta['variant']==19 and meta.get('sie64_wake_probe'))or(meta['variant']in(20,21) and meta.get('sie64_wake_probe')and meta.get('neutral_release_marker')and(meta['variant']!=21 or meta.get('neutral_delivery_retries')))) or len(parent)!=0x8000 or sha(parent)!=meta['sha256']:
+    if not meta.get('autostart_owner') or not(meta['variant']in(15,16,17,18)or(meta['variant']==19 and meta.get('sie64_wake_probe'))or(meta['variant']in(20,21,22) and meta.get('sie64_wake_probe')and meta.get('neutral_release_marker')and(meta['variant']<21 or meta.get('neutral_delivery_retries'))and(meta['variant']!=22 or meta.get('neutral_retry_per_channel')))) or len(parent)!=0x8000 or sha(parent)!=meta['sha256']:
         raise RuntimeError('Exact separate autonomous owner parent required')
     app=flash[0x8040:0xe510]
     constants={'OEM_APP_CRC32':zlib.crc32(app),'PARENT_CRC32':zlib.crc32(parent),

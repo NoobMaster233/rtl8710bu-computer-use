@@ -123,6 +123,14 @@ if meta.get('neutral_delivery_retries'):
     m=Machine(image(selector=0xfffff000));m.boot()
     assert bytes(m.uc.mem_read(0x10005000,len(app)))==app and m.regs[0x40002800]==1 and m.state()['magic']==0
     cases.append({'case':'actual_factoryF000_original_selection_for_v21_safe_migration'})
+if meta.get('neutral_retry_per_channel'):
+    m=Machine(image(selector=0xffff8000));w=m.boot()
+    assert w['phase']==2 and not w['error'] and m.state()['version']==3
+    assert bytes(m.uc.mem_read(0x10032000,0x8000))==parent
+    cases.append({'case':'actual_factory8000_candidate_selection_for_v22_channel_retry'})
+    m=Machine(image(selector=0xffffc000));m.boot()
+    assert bytes(m.uc.mem_read(0x10005000,len(app)))==app and m.regs[0x40002800]==1 and m.state()['magic']==0
+    cases.append({'case':'actual_factoryC000_original_selection_for_v22_safe_migration'})
 result={'passed':True,'case_count':len(cases),'cases':cases,'candidate_sha256':manifest['candidate_sha256'],
     'parent_sha256':meta['sha256'],'actual_factory_Boot_ROM_and_compiled_wrapper_instructions':True,
     'NVM_program_or_erase_calls':0,'physical_SRAM_retention_and_WDG_oscillator_verified':False,'physical_USB_tested':False}

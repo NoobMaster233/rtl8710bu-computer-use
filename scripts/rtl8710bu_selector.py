@@ -4,12 +4,13 @@ PAIRS={(0xfffffffc,0xfffffff8),(0xfffffff8,0xfffffff0),(0xfffffff0,0xffffffe0),
        (0xffffffe0,0xffffffc0),(0xffffffc0,0xffffff80),
        (0xffffff80,0xffffff00),(0xffffff00,0xfffffe00),
        (0xfffffe00,0xfffffc00),(0xfffffc00,0xfffff800),
-       (0xfffff800,0xfffff000),(0xfffff000,0xffffe000)}
+       (0xfffff800,0xfffff000),(0xfffff000,0xffffe000),
+       (0xffffe000,0xffffc000),(0xffffc000,0xffff8000)}
 def program_once(dev,before,after,journal):
     if (before,after)not in PAIRS:raise ValueError('Not an admitted single-bit factory selector transition')
     # Explicitly label the sole deactivation transition; the two odd-ctz
     # destinations are candidate activation. No density/counter claim here.
-    purpose='original_selection'if after in(0xfffffff0,0xffffffc0,0xffffff00,0xfffffc00,0xfffff000) else 'activation'
+    purpose='original_selection'if after in(0xfffffff0,0xffffffc0,0xffffff00,0xfffffc00,0xfffff000,0xffffc000) else 'activation'
     if dev.read_flash32(0x5000)!=0x08002000 or dev.read_flash32(0x5004)!=before:
         raise RuntimeError('Exact existing pointer/selector required; never erase metadata')
     if dev.read_mem32(0x100001a0)!=0x1000aced or dev.read_mem32(0x40002800)!=1:raise RuntimeError('Original IRQ/watchdog owner changed')
