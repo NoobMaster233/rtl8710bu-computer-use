@@ -1,0 +1,1105 @@
+{
+  "scope": "curated text sources; self manifest excluded",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "bfe8f69b36b794061ad6cabd2399e5be0133700b30c652106131e08e361503e4",
+      "bytes": 144
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "75d57bf1a6ba0cfa064342191c544c35d93a87da403b009dbf33065295c1e712",
+      "bytes": 174
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1097884215d7498fc9e1fff744902094df03ffecb5a171d582447aa8e5ef8f80",
+      "bytes": 1087
+    },
+    {
+      "path": "Makefile",
+      "sha256": "0624c28333bed22e6fa279cb33c5bbe5f3a0bb2516a4bd39c15471bf41e5ecc5",
+      "bytes": 129
+    },
+    {
+      "path": "README.md",
+      "sha256": "5062f30506fc22d715640e8d6d912b1fa1ba218486cb0efc6da5100f1ef92ae7",
+      "bytes": 3054
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "788d96d7355af1e3966edda9e8d2db6744748aa346220f3125d438fa8edc88b3",
+      "bytes": 1103
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "942a0173e368c575ca3006ffd90afc43492e124de05557120cf45c54b3b1f1bd",
+      "bytes": 1287
+    },
+    {
+      "path": "docs/BUILD_AND_PORTING.md",
+      "sha256": "84b64a0a815f8f20369e553a89505ea72027706478c383e15257a537898d8901",
+      "bytes": 1796
+    },
+    {
+      "path": "docs/DRIVER_MODELS.md",
+      "sha256": "9ce49f56c2116686c769d4d9d34e7f01cd3ba9ed8f91209fb0542efd357f927b",
+      "bytes": 557
+    },
+    {
+      "path": "docs/HARDWARE.md",
+      "sha256": "dc76121f191b70723b7ad98a9bd368e2efbcdd182b710711dde31c11c7db8883",
+      "bytes": 1196
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "sha256": "81618efe3c3f00c1d28d536ae650b4722a809cab6e7d4072ec1390b08d5d3237",
+      "bytes": 1606
+    },
+    {
+      "path": "export-manifest.json",
+      "sha256": "e62d7c2f31955f007863cc8f1f5301ae41b8c85a4d0edddf19a395181cfbe841",
+      "bytes": 32097
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/owner-autostart/build_stage2.py",
+      "sha256": "26474aa3e4349daf61c0dc9c1fb5de3d9d13f402646bc88caff8036477a3b2b2",
+      "bytes": 5760
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/owner-autostart/stage2.c",
+      "sha256": "32164f9ae7d8403de08408f7e231bdcffad71560f14bb70a3435d6a418ed6275",
+      "bytes": 3738
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/owner-autostart/test_boot_emulated.py",
+      "sha256": "e64c14631e6fd5ae1377953cee4fbc96e57eb6d5746c4d41b57134654b26f1c5",
+      "bytes": 9611
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/resident-migration/build_stage2.py",
+      "sha256": "14bcc3e0d0177077156f45ddbd16766e70f98a5da043aa4dd7f1ac2894cfb29c",
+      "bytes": 7089
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/resident-migration/entry.S",
+      "sha256": "24c5937a1e06c12f0df1a15ac6aabae057b5e229f23a9cb1af03237679e5fe00",
+      "bytes": 1083
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/resident-migration/stage2.c",
+      "sha256": "07f0cba62642f3b2e1bc662a8536dd7e947506d5781a6e5826265285cc63a6e6",
+      "bytes": 13413
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/resident-migration/stage2.ld",
+      "sha256": "d75039b7d42d2b43b230ddb5e3e6724246aa32ef32fee38afaf36c4db0537b56",
+      "bytes": 1240
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/attach_thunk.c",
+      "sha256": "e2b099c8737ebff31b51e362b91602e4ed8889152cef5ba95d39c47776c8ff20",
+      "bytes": 1900
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/attach_thunk.ld",
+      "sha256": "7e520de4b782c7e02800666ce29638bc4e8db5c33c9a878f79c69cb5ca430cfe",
+      "bytes": 370
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/build_attach_thunk.py",
+      "sha256": "0d622c88ce77ece0f8481ba6cafabae8bfc93c7ed776956eff9fe80c2989ba2d",
+      "bytes": 2162
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/build_stage2.py",
+      "sha256": "1ba6f46dfb1a3ca0638b1dacf650e5f37e2bf91654189583b3c31f3b8e33538a",
+      "bytes": 6925
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/emulate_stage2.py",
+      "sha256": "3494dc5cda4f8713781e9d8759a210c30c3378f1236e0d69a83376221517c665",
+      "bytes": 20026
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/entry.S",
+      "sha256": "24c5937a1e06c12f0df1a15ac6aabae057b5e229f23a9cb1af03237679e5fe00",
+      "bytes": 1083
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/stage2.c",
+      "sha256": "79f779ad3450fdd14d52e9cd636124531e071ae9daccec6fbd00db8fe4e7fd05",
+      "bytes": 13265
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/stage2.ld",
+      "sha256": "d75039b7d42d2b43b230ddb5e3e6724246aa32ef32fee38afaf36c4db0537b56",
+      "bytes": 1240
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/stage2/test_attach_thunk.py",
+      "sha256": "53592409d81a6db2d235453a7e1c9346a62f047f35ef04a1688924e68ded7983",
+      "bytes": 3800
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/acceptance.html",
+      "sha256": "3433a9b91636e4cb42ba37f64dddd4fb98de4766f8bcbd1d46d893ffd7ff8df8",
+      "bytes": 6738
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/build_mailbox.py",
+      "sha256": "f98388c63df4dc34214dd8d592a61c612b6576acb3d3283cca7276203a2e5880",
+      "bytes": 3926
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/build_runtime_probe.py",
+      "sha256": "2414d8b252b9966fa516abcd084f75069eea54d798f1b20d55598f03994d4eb0",
+      "bytes": 23555
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/check_bulk_trial.py",
+      "sha256": "16801bedc93013fc3f4f9656e2df2eef6f2ec1c5f6cb33f5a5bc8b2dfd334b1f",
+      "bytes": 16131
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/check_sie_wake_option.py",
+      "sha256": "5adbc6427e3676e4d17413f8195b4f2c7bc4831a91817f9ea42f723995896b79",
+      "bytes": 8198
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/check_windows_driver.ps1",
+      "sha256": "0583a1e533846320984cedaf847beeeb6dddcfe7ec90f609158e1cde7f18a6de",
+      "bytes": 2540
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mailbox_oem_fixture.c",
+      "sha256": "f49f9f868570483e8323c0e1e707b9bf4b6cfa8e79846e770a856f49d0799009",
+      "bytes": 2770
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mailbox_oem_fixture.ld",
+      "sha256": "d04e7972f26898d1a292721e138ead10ff7cbe13f1a21e267cd6187cf740b824",
+      "bytes": 457
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mailbox_test_api.c",
+      "sha256": "30370375e3204d0ad548b0005aad4d9d68794e1cddf03a1bd15d9eee560b05a8",
+      "bytes": 6531
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_codec.c",
+      "sha256": "e44d09e855c7e4ff8ee7f1c99ee1c6985f319cd9bc17ae9d596c1c7503127012",
+      "bytes": 10172
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_codec.h",
+      "sha256": "e2d96ca9f3661a5691ca7233d3a42a4f6b2213809bd2c5d4b66f20b5e9f9a96f",
+      "bytes": 2772
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_mailbox.c",
+      "sha256": "bb1f7a19eb17ba25f58a669c320b5eb5f7441410b11573d21a857c2ff346ba8f",
+      "bytes": 9187
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_mailbox.h",
+      "sha256": "7b5cca7bb3581ea0b6c814f7e695c4710529ad4c7083dd18f41918ae0d28601b",
+      "bytes": 5809
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_mailbox_control.c",
+      "sha256": "3c447fe46107897c7902f03d5ab784e0c2f77193cfdf53a4bcc9ccbfbafeeb53",
+      "bytes": 1565
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_mailbox_oem.c",
+      "sha256": "7e2e8f9aa3550e93abc6fcc39656eb6e314baf78372a35032524496725fde9ae",
+      "bytes": 855
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_service.c",
+      "sha256": "330a465a2ffccb6926d7885771ab4500c6ae8ebb35168d92f2d3a9d03da4a53c",
+      "bytes": 5982
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/mce_service.h",
+      "sha256": "eca2f5243c7a1624118b262899955af3b4ba36d6d7e6c7efe3f2cd7dea7ca165",
+      "bytes": 2284
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/network_trial.py",
+      "sha256": "b0a3ee7349cc8ff54474c03ac55dc1a772b2935908400f42c505ffdffdc46119",
+      "bytes": 4446
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/owner_lan_trial.py",
+      "sha256": "5f9c2c9e47e5ec14edc25d51a5399f27f5c2a84a561f02b35e65afdc835a7e44",
+      "bytes": 20192
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/owner_linux_oracle.c",
+      "sha256": "2910aacbab7e984cd0a27ea43cf08f63192fe393d4a23a10d20a0106982abadd",
+      "bytes": 574
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/owner_private_diagnostics.py",
+      "sha256": "07b077eccf350c03644768b862d4db18513ed013d17fcb2847979c8d57f9b11d",
+      "bytes": 5328
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v20-source/build_runtime_probe.py",
+      "sha256": "a6fcfedb324dd553fe02daf0216423aa4e74cb3e4b57fb90d28c42fe28d5c18a",
+      "bytes": 22920
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v20-source/build_stage2.py",
+      "sha256": "c948771c3d2d64fedf690706a5e02a76ab555048a3eeb1a2252d7ace947a6887",
+      "bytes": 5691
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v20-source/manifest.json",
+      "sha256": "c07155a0e5272841c88ebce839f2073471bf4d4ef8ad713b4fee8482a7f50ccc",
+      "bytes": 756
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v20-source/mce_input.c",
+      "sha256": "917042c1a262b96723bd83c59992c7dfff68651d53cab2da8a311a01bd00dce8",
+      "bytes": 4366
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/releases/v20-source/mce_input.h",
+      "sha256": "3ece643f5cca48b2322a9478429d43dc67a44f5b4a9414deef37f892048f400b",
+      "bytes": 1528
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/run_autostart_trial.py",
+      "sha256": "f007a84eaafc7dce7a8fd0e3618ccfaec68ca91b67c0738b6359f0e10ec0d366",
+      "bytes": 22546
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/run_config_provision.py",
+      "sha256": "3e1996cee53127bf634efc06df37ceaf648fdb2eb9c43ddb2329839de34d771f",
+      "bytes": 10210
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/run_owner_trial.py",
+      "sha256": "4811471bd0f5c4c0cc4f0cdeca385a4f7bd96943a90e7d19a95f2cc633d84118",
+      "bytes": 15355
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/run_ram_trial.py",
+      "sha256": "04a15891fdd5d61da7bccea38bf764b10a837e7beb9c9accd817875942d8aee2",
+      "bytes": 36992
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_boot_state.c",
+      "sha256": "07e9e239d83455b6cfd538325c56fcc583a2d3e01522fc73ac32603473b5854c",
+      "bytes": 2039
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_boot_state.h",
+      "sha256": "7ed8424b042985fb959e67f7477a2cf1a063ac34714d078d0012d374050d7238",
+      "bytes": 565
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_config.c",
+      "sha256": "6c74c1c5be20a95ae1e72a68bb91faec12c2738d787caf61f74e97481bf8b5c5",
+      "bytes": 3549
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_config.h",
+      "sha256": "c9d24e0731e705dfc42306dedc5f9f795a36e387ab32d70097bdb0a16f743a75",
+      "bytes": 540
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_lifetime.c",
+      "sha256": "3d32b5acb1867e9a56cd551a950300731aae5fb813cab85a4907fff5ee847f39",
+      "bytes": 1467
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_lifetime.h",
+      "sha256": "51743a9584394dec160c240bda84a7dcead89e69899c12edf6ca0ac6bda1fbfc",
+      "bytes": 558
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_owner.c",
+      "sha256": "7031f81bcdff9b2c478de0c1ef8e54aec0f7586283df6d7e12039cd834381bd6",
+      "bytes": 4906
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_owner.h",
+      "sha256": "faafcdf7d8769a1870e096bd71759f3a0b549056ef174795cda5e84beab24dc3",
+      "bytes": 709
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_probe.c",
+      "sha256": "cd35c10dbb8c0ffaf3d2eca07bc5179c912d8aa56ef9c35a971fa0c7904c009c",
+      "bytes": 39966
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/runtime_probe.ld",
+      "sha256": "33040e81c2c36a2098b82f17331542501d6f9b9ab69dcffbafa473f7ec310a6e",
+      "bytes": 554
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/start_autonomous_owner.py",
+      "sha256": "b725bf2cd3e129e49178c641b0e4ad2ce8b005a4b4fc5086b7c0f193126bcd15",
+      "bytes": 10351
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_autostart_host.py",
+      "sha256": "c7309deaea1a0ad285ba8109e76c74d364bf699d7fe7b68d0d72d5e99d989e7b",
+      "bytes": 10575
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_bootstrap_emulated.py",
+      "sha256": "e47c59cf428a6241142f991cdbfee9bd0a2ac7fdb24edbacc5635b6c2e490605",
+      "bytes": 8557
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_bulk_framing.py",
+      "sha256": "c625763cba6f7aabfb5683996c2c754c56e1ae0c8e988beb7b0399d9383e0800",
+      "bytes": 1694
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_combined_scan_host.py",
+      "sha256": "ee419d683b9ff312407a79c8847ed6171de7a8bde583112b3488a2214f45641e",
+      "bytes": 4378
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_config_host.py",
+      "sha256": "f0d01c06cf2281ee79a8eb4b358461a486832b7571bfdbfa4b2079ef5fb1caff",
+      "bytes": 5828
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_mailbox.py",
+      "sha256": "1ecee3df87303a3a497079d0a6d56d2283fa185bed2b285ee01bcfd461b3a005",
+      "bytes": 10768
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_mailbox_oem.py",
+      "sha256": "a2b72ee19c6cca538fb8a2377726f9d9c008c546e4ccf1b68196a2e0b94c673a",
+      "bytes": 5683
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_mce_service.c",
+      "sha256": "40dd44129dd6e06d7edefb48eb1ac725fe4eb97ef85df8b5ea7484b3d5db6738",
+      "bytes": 7373
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_mce_service.py",
+      "sha256": "d703acead5cb69ae3bdd58c2337cf6e916cfaaaa86faa24f49d9f99ac1610876",
+      "bytes": 2494
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_network_host.py",
+      "sha256": "e1cd2575b241048ba5402a6678edf188b6b7a422668eb1cc980baf6adf19b70c",
+      "bytes": 7029
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_owner_host.py",
+      "sha256": "41960e1c449eb2d273b18f1a1a50bf4a47d26ef46c815b2870e090d943a4ee8a",
+      "bytes": 7616
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_replug_host.py",
+      "sha256": "75757f85e1ba32f53ffc357e378d9cb6fa753fc3b9ec3b10573fd619d685295b",
+      "bytes": 2837
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_runtime_config_emulated.py",
+      "sha256": "7dbbf2a7f3ef860d3d677b593b674896ac60faebc96e5bee060520ed09c60181",
+      "bytes": 6313
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_runtime_emulated.py",
+      "sha256": "839e1e12d603c0481bb03909e0a34ee2b35710c8ceeaa6623c8f6f42755da734",
+      "bytes": 38213
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_runtime_lifetime_emulated.py",
+      "sha256": "45552260b6349743ab2c88d01e4182b5783685dc5697eb0448302dd9afb81788",
+      "bytes": 3353
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_runtime_owner_emulated.py",
+      "sha256": "59448e5337254634d5e44d04134feaac2284156595aa48058ffa0f05af3a7a61",
+      "bytes": 14173
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_sie_wake_option.py",
+      "sha256": "cc039e6100a71c1c8b2a0ff216b4ee6dabed6a388a833e919f9c3658e388f864",
+      "bytes": 4959
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_start_service.py",
+      "sha256": "f4ec9b6b9cd7ba7e7d37734b4632dd7ac78aa2548ec09ee78d44c2e61e14fd38",
+      "bytes": 1803
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/test_wire_guard.py",
+      "sha256": "5c20876c1292102e181c836a91357df09a2ddcca14c08adcd00ec6edda50d25b",
+      "bytes": 7541
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/usb_geometry.py",
+      "sha256": "3fca646fe65ee6178e0fd5cf6345b6086e8b51651e59916fb498618a224ef63e",
+      "bytes": 1354
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/verify_codec.py",
+      "sha256": "58ad267b0a0d7be2b6781e65f1a7274fd5622dd2dad00fa8514434e2ee8964a5",
+      "bytes": 13486
+    },
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/watch_autonomous_replug.py",
+      "sha256": "891a836b9703d78e8b7e11ba0b7260d3976730376e5fe2db24c593432a2ff1e8",
+      "bytes": 8245
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/control.h",
+      "sha256": "4d4ad62faaa78569768f95d7a905cd14272e6a6f57dc20875b1dd507e15ca061",
+      "bytes": 1453
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/crypto_config.h",
+      "sha256": "341725d90160a0e08b7859399735fd13b74fc4793cf6b169ef032974d3705694",
+      "bytes": 173
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/device_boot_pages.h",
+      "sha256": "0f606f137af68045d63c08c47e46da2df152df7fd6a5d3645b138403e5b9ad31",
+      "bytes": 2399
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/hardware_backend.h",
+      "sha256": "4c0188042f6cc794176317484767d0da93f70eff19356ee462926dcf7fac2d68",
+      "bytes": 633
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/mce_control.h",
+      "sha256": "bf7c6e65245a0f90116439a3634d6e12c8e044834d9a6a61538d3a3085779b05",
+      "bytes": 2114
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/mce_input.h",
+      "sha256": "3126fdf0d417948d9f8e0d5b84c4042d98f9d231833a2b8de986b4854d717c7d",
+      "bytes": 1808
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/network_crypto_config.h",
+      "sha256": "53bc1b23fb8e0e2bd67168cf952b1d9d9102d788be604f4b08921572795478e5",
+      "bytes": 212
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/nonce_counter.h",
+      "sha256": "b8ff03c22039dcf85359d29a2ab4feba12e21756bc031e8f675b1bfc37264263",
+      "bytes": 3886
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/owner_rpc_abi.h",
+      "sha256": "569b93d7100f17610df61b007fa86275cbe3d5eff151d696cc5bba26ab50848c",
+      "bytes": 854
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/provision.h",
+      "sha256": "6d4587eb265d297a0fe1e7d84b84e95cef46981fc0bef1c6868a58d265896b55",
+      "bytes": 331
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/provision_v2.h",
+      "sha256": "916174a0b2b04b3b3ee4142bb6fcbe8f5186953e700ca20d1a09d5eb2825d7cf",
+      "bytes": 614
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/scan_crypto_config.h",
+      "sha256": "252b56b71619f303432a1c7ddacd126d35eae20d5d17f6639a0a47b608dc2c3f",
+      "bytes": 149
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/sdk_network.h",
+      "sha256": "20ed300e9492eb3de4a740584cf0f8749b279f9d6c2af1f374f7448631351808",
+      "bytes": 481
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/sdk_network_v2.h",
+      "sha256": "bf266878fbf237e87d805b037345282fe04a89538b39bcd95ea03c11aa2c09b0",
+      "bytes": 723
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/sdk_sources.mk",
+      "sha256": "86d40d6e819df2686bb4e97437fa89be6f81afa16804d2565dc0ff907139b394",
+      "bytes": 325
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/control.c",
+      "sha256": "27c7b7f4c7a3d4cd41fd5b325b56e160500fbd9e97fb99b6a4a14b5c4e5d3fc4",
+      "bytes": 6780
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/device_boot_pages.c",
+      "sha256": "0a3cf0d4841f89d58c9fbc6d2c4fdeb26746f4079511203cd297584202d040f0",
+      "bytes": 3820
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/device_boot_rom2.c",
+      "sha256": "ed31c65c8844d379dfbf4bbf3b4837ee2cb282418720985a1950237ee47a9fd1",
+      "bytes": 2458
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/main_reference.c",
+      "sha256": "13b14e5fa96a4be04f7454e1c21c74c3a9c9f7388d2d44ccd0d22eb83dfa370e",
+      "bytes": 417
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/mce_control.c",
+      "sha256": "eba7f4f13d0ecc3fe57ebe76efffb87f60e82c9f1f25bd908f7ce4de96fda221",
+      "bytes": 3575
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/mce_input.c",
+      "sha256": "da57557d7510e7948836e313e17ccee5957917983ae2888f7b1b264c01a494f7",
+      "bytes": 4770
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/nonce_counter.c",
+      "sha256": "9d866259a0c0c18216b5a72e656df311cab0c2ef55c1d905c521bd6ef412236d",
+      "bytes": 6220
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/oem_wifi_selftest.c",
+      "sha256": "90b9f6c08477fc121b489f9ec37735636b5f3c5c9cd7238d00a51bf08677d54b",
+      "bytes": 3118
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/provision.c",
+      "sha256": "608584a00386cf85fa17292254a8bcc0fcd1a4c0499f58361ec321a6ce46ec0a",
+      "bytes": 1079
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/provision_v2.c",
+      "sha256": "b4b3fe3582ee5ccf5b34bb39a1383b96840c4325e5cf68bd8b292e634b7a01ac",
+      "bytes": 1347
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_factory_guard.c",
+      "sha256": "5689a2a76e6cf8b2db27d992259f0576291b87dfc1feb7d455fd7d5e4fc28b32",
+      "bytes": 1560
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_network.c",
+      "sha256": "f8ef467b8b675eb2e469d734f7eb07dff47ab529f62ddb8d604c5d81510bff06",
+      "bytes": 4836
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_network_owner.c",
+      "sha256": "c69cb122b9bbff0295419bcaabd819722bdaca7d85d9f229a9c6b2b3aaf2ee86",
+      "bytes": 6134
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_network_plugin.c",
+      "sha256": "1942291dcdb812c5ea2ce015d19a3e119cd6d2372839498392162353791714ed",
+      "bytes": 1109
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_network_v2.c",
+      "sha256": "f032a3fb6204ec76393cbed4d9ac6a8a295baf14ade7e9b998424acc27751dde",
+      "bytes": 6657
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_nic_h2c.c",
+      "sha256": "400f1a5c5db4de88015f4f2a1af16f482ddeedc3d7c87796b923d65d681b7373",
+      "bytes": 4726
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_rom_port.c",
+      "sha256": "46cb017282eafd751749aaa0b30c8c764ef525c99c6356935cf2be83622a3d1b",
+      "bytes": 6446
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_scan_main.c",
+      "sha256": "ee2fed153cbf6a48d7934f96797003ddb5cbd3c21ebdf8190a92f09e1888d9ae",
+      "bytes": 3728
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_scan_plugin.c",
+      "sha256": "2bfc90ebff6b2fa104352895fbbc2f596bdbd5675f770cb0a4d19b9b36797625",
+      "bytes": 1064
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_scan_startup.c",
+      "sha256": "7e9bde85c6ed31e52e828ffddc4dbd69130de857e3e73349c7445c6fbf39772a",
+      "bytes": 915
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/sdk_wpa_port.c",
+      "sha256": "4cc73bbde531def01b306188ad0730da9e5e62a1a40fd13292888e05ca080116",
+      "bytes": 6524
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/boot_pages_arm.ld",
+      "sha256": "8515cc360e8155b356892bde4e65e23a83e2546acb911997506f1c91d5febf61",
+      "bytes": 317
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/boot_pages_arm_libc.c",
+      "sha256": "5269aac3f4b10754ca44b0a7527dd2997730b9428f85702f9000fbd97f9b01c9",
+      "bytes": 526
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/fuzz_control.c",
+      "sha256": "42ef17a79d0c1b6ab4178c71a14fcffe1b189caca7ecbc9dfde2e602e95a5476",
+      "bytes": 1038
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/mce_control_test_api.c",
+      "sha256": "eefbde155af5bdef823987c15b5c26c88818a1505cfaaea4e2ddd4b64abf5f92",
+      "bytes": 2583
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/nonce_hmac_test_port.c",
+      "sha256": "0458cf6aefba99d0a6ed69f09362a5cfb520a4282bf1d17da297664e18507761",
+      "bytes": 501
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_accept_mce_lan.py",
+      "sha256": "d900aef38bbac7dd1de1ea7571aa7cb4ca8bc68e94c6e92a7dd58a54dc6abe20",
+      "bytes": 2688
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_api.c",
+      "sha256": "7890839c0d895a126f3c9e7a906111a7a191c99e86d4b9c1a8657f4fb0d699c6",
+      "bytes": 1288
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_control.py",
+      "sha256": "5e32620df5e05c173f2ed32326a1cbb95bf310feef2436b0e6a1d9241aefefe5",
+      "bytes": 11347
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_device_boot_pages.py",
+      "sha256": "4c3e31f3a7df63466da6d2d7d4333fe44bf9b30e0e9a6dd54a9d0e0a35e8e365",
+      "bytes": 8504
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_mce_control.py",
+      "sha256": "52aad2618d57457815457df53b8dddd3be9a81fc445a98d6fcff5ae203623fd5",
+      "bytes": 8375
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_mce_input.c",
+      "sha256": "3e99ddc8305b2959b931c26012eda29cdfa0f7f0d479f3f8f5435c4c5d9fe51f",
+      "bytes": 8674
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_nonce_counter.py",
+      "sha256": "97d2b86c3e3083800420a290fcbcab4755dc4cdd4bf0df7319a6d3d51136b862",
+      "bytes": 7559
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_provision_v2.py",
+      "sha256": "20a6ff87d051392019e5d0b6513ac456f3b6d050c88d6de962186fb4a1f6b586",
+      "bytes": 4987
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_sdk_rom_port.c",
+      "sha256": "4505994a576a5b246c74012736f906085e8825bb1d3eca90e5c7f4d30fae0df9",
+      "bytes": 2854
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tests/test_sdk_wpa_port.py",
+      "sha256": "56b3ff02b167048f9eaf6a57377142fc55e7fd06e4c6c9d8ce6f3f5279b10527",
+      "bytes": 4839
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/accept_mce_lan.py",
+      "sha256": "bf217603f04a588faa2d56815bdd88863c15f8391e0443f81532de15ea103213",
+      "bytes": 3640
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/audit_nonce_boot_counter.py",
+      "sha256": "eb383110b714dd86a3e7fe3a3be66b4bab16232c87c9b1a9b4df62c5dc5ce315",
+      "bytes": 5036
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/build.py",
+      "sha256": "1629582885c927b3298df5b8b7d2a259c8ecf474c0426c080511254ddc7490c7",
+      "bytes": 3209
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/build_oem_selftest.py",
+      "sha256": "2632349b1e55d1311143fc731a284f791d5274f907b1d3c04f05899bcb177753",
+      "bytes": 3948
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/build_scan.py",
+      "sha256": "9b5ba54e8ca0268bd193c9e81950a09dec6d09d0d93a8dc3772d3a6a63c79bc8",
+      "bytes": 23078
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/build_sdk.py",
+      "sha256": "741ca09ed5e5b2903397f37d98ed9442f0ac99c528ffbb29b97f6b6766acf28f",
+      "bytes": 8358
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/export_scan_review.py",
+      "sha256": "6aa301edca07d690d4d95cea985e8cfb153ba2c1c9d7afdb996d1c7c2a841a99",
+      "bytes": 7503
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/make_provision.py",
+      "sha256": "9c42badd9104140fff17f563c28fbd028b9b687655371d800145eaed77608afa",
+      "bytes": 1667
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/make_provision_v2.py",
+      "sha256": "929e6815819550130039f29ebdd313c8b4a645083f932fff51f5b2befbdeed57",
+      "bytes": 3643
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/prepare_rom2_imports.py",
+      "sha256": "59ac32bc2d8bf7dd38075f14309598a77986a4c0bb4acfc149a51ae9a578ab1e",
+      "bytes": 4197
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/prepare_umc_firmware.py",
+      "sha256": "589693a8feceb08177717305520175a7a2682764687a850c2d906286925b450d",
+      "bytes": 2912
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/rwkctl.py",
+      "sha256": "2fdd2c7ae49008c7b120950ddbce74a9c116674bb35469f4a009a25bad83c024",
+      "bytes": 6241
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/test_boot_pages_rom2.py",
+      "sha256": "e66052b82d9c4da70bd6478e647486a892ec3e46c75506468f706229718958db",
+      "bytes": 5936
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/test_mce_control.py",
+      "sha256": "b2c9e14f379c89c6a8b1d64427ef3d499819174da7caec2b7c25436e5816790a",
+      "bytes": 2499
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/test_mce_input.py",
+      "sha256": "f1e4cdc7bb31a6a2f42fded6eb190f8d721a00075728248aebf23cc6762c05ec",
+      "bytes": 2358
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/test_nonce_counter.py",
+      "sha256": "7109e1b4f0a041d81e6d527edf059e33c1b138f760e64e1bb25d927b89bb2364",
+      "bytes": 2272
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/tools/verify.py",
+      "sha256": "f43d01f5b68d2e8da70ea54791f3152e79f86c7a940d6af4eb6f930aac15ef2f",
+      "bytes": 2603
+    },
+    {
+      "path": "licenses/GPL-2.0.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "bytes": 18092
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "fe9cffc97d578717a72672df3f88a1bb52a5097ad034adbf3a05c3ac9b02b343",
+      "bytes": 45
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/circlass/keyboard-mouse-registry.json",
+      "sha256": "ff4f023cc1a7ef148779f92df88b50a5ad8ba6d816a8cc64d9c3cf258796f4d3",
+      "bytes": 1397
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/circlass/provenance.json",
+      "sha256": "dc3110442efa94fc9a22962b92e8f2c4306035e1d567c73c2b17ea9a88d6311b",
+      "bytes": 997
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/hidir/keyboard-mouse-registry.json",
+      "sha256": "20d213608381f9349c1c5cad67f4ae564740f5aa06a8a42ed7ef16a53fcadab2",
+      "bytes": 18589
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/hidir/provenance.json",
+      "sha256": "75622870da027fdd148df75ee4ceaea8dd054635b75658ecc65436ec5f3271c6",
+      "bytes": 978
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/test_windows_hid_translation.py",
+      "sha256": "89713eb93905668026b2a3beddfa31862f09cdbeae4c63008facf09b6ad6ab02",
+      "bytes": 8983
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/test_windows_mcir_timing.py",
+      "sha256": "a84b396a1e98365baba32ac2630d586b1bbc01b4e5b8a05687e88dd017b427e5",
+      "bytes": 8796
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/test_windows_release_sequence.py",
+      "sha256": "d5ec8817ee47ad516dff5755d20a00fa2fad80014d5c94af4bac5329052585ad",
+      "bytes": 3019
+    },
+    {
+      "path": "research/realtek-usb-wifi/mce-research/windows-neutral-release-sequence.json",
+      "sha256": "3123a090035edd1d345170f22ff6fa78448dedae23af1b38b63e21d9ab736ea3",
+      "bytes": 741
+    },
+    {
+      "path": "research/realtek-usb-wifi/usb-hid/deep-pass/sources/ir-mce_kbd-decoder.c",
+      "sha256": "79d0ca6f5622f5d36d7be2d52f6991d3a88e2290e256dc17e1cb363b53634100",
+      "bytes": 13565
+    },
+    {
+      "path": "research/realtek-usb-wifi/usb-hid/deep-pass/sources/linux-ir-raw.c",
+      "sha256": "bbb882b56471302d200701e252485f02e8b7e879a58452c2ec779915b2e27e0e",
+      "bytes": 19222
+    },
+    {
+      "path": "research/realtek-usb-wifi/usb-hid/deep-pass/sources/mceusb.c",
+      "sha256": "b02742629591b3aebe61ad16bb4128fbcc4b46a17ecaa439265de0112ec2f3ac",
+      "bytes": 54856
+    },
+    {
+      "path": "research/realtek-usb-wifi/usb-hid/deep-pass/sources/rc-core-priv.h",
+      "sha256": "74cec8f1c254777058e12a7ba3f405755c3ca6437bfcd2490a62dc0ae43cfa4a",
+      "bytes": 9227
+    },
+    {
+      "path": "scripts/capture_rtl8710bu.py",
+      "sha256": "62f2cc11ea6e63143c48480b6f725b43d5d810ed9e1c9f55adb1dede28cc2480",
+      "bytes": 4950
+    },
+    {
+      "path": "scripts/capture_windows_final_acceptance.py",
+      "sha256": "5b5f23f622798b7722d5746e48d164654b35c1e23bc08d8411e8ce7d7558b396",
+      "bytes": 5968
+    },
+    {
+      "path": "scripts/check_rtl8710bu_kernel_mac.py",
+      "sha256": "c8b77634ff4339933489628401a25186d4375469fe4aec4ad75d7f31f24847dc",
+      "bytes": 10154
+    },
+    {
+      "path": "scripts/check_rtl8710bu_owner_neutral_baseline.py",
+      "sha256": "dfcd9553a42c89124fb8be4f48ba6a27179c43d544f0f60abe3e890d7b59c4dc",
+      "bytes": 7523
+    },
+    {
+      "path": "scripts/check_rtl8710bu_owner_retry_baseline.py",
+      "sha256": "2aaf5bd25f7f58394ab15bfaa552e946cb0ec473535639e8c9f9fd4bd1a76270",
+      "bytes": 7528
+    },
+    {
+      "path": "scripts/check_rtl8710bu_owner_wake_baseline.py",
+      "sha256": "caa1edad9309dadea3c775c13ab7a7c5e331d8e428b04a4611008af4f9f82908",
+      "bytes": 9675
+    },
+    {
+      "path": "scripts/check_rtl8710bu_rom_functions.py",
+      "sha256": "4d32cc33c1b47cc319ab221ff676aea234a86baea48f44a1316272b93f037e1d",
+      "bytes": 4831
+    },
+    {
+      "path": "scripts/check_rtl8710bu_scan_guard_task.py",
+      "sha256": "95f6f6ecc31a0fb22a415c8967d74aa440843636ff3d2b9be4722d4a73be3dbf",
+      "bytes": 19064
+    },
+    {
+      "path": "scripts/check_rtl8710bu_scan_safe_task.py",
+      "sha256": "46ad75edebac20ee3c24073e493a1e37578e4e5c54fe8ac40c90a7c47c0bde2d",
+      "bytes": 24566
+    },
+    {
+      "path": "scripts/check_rtl8710bu_scan_task.py",
+      "sha256": "e5df37dff41f99d73eb02d4f2a3471daa53e642f326db08c72c2bebeb7e6522d",
+      "bytes": 17379
+    },
+    {
+      "path": "scripts/check_rtl8710bu_sie_banks.py",
+      "sha256": "f67d46111d5e5b7ac6bf2fb89d8a521bfba71b9fdf392001c28f280393e248c9",
+      "bytes": 7770
+    },
+    {
+      "path": "scripts/check_rtl8710bu_stage2_boot.py",
+      "sha256": "65d0ae0c96f285f70df9225dd78d2cb532bd8df006e7147cb5362bc340787cd5",
+      "bytes": 12462
+    },
+    {
+      "path": "scripts/check_rtl8710bu_stage2_ram.py",
+      "sha256": "627398de656c630530d3e704e4bc42b4b1a229cc11881b013d789c9914de57e1",
+      "bytes": 18566
+    },
+    {
+      "path": "scripts/check_rtl8710bu_watchdog.py",
+      "sha256": "47b8d4b82968811e8db40cc4692097ee53175d1fd90a33efa46d667df58fa63d",
+      "bytes": 23183
+    },
+    {
+      "path": "scripts/check_rtl8710bu_wifi_selftest.py",
+      "sha256": "736962892693f6f32b64e4d8f6c125d9af4104b538f2cc475935e7c91b352cbd",
+      "bytes": 17818
+    },
+    {
+      "path": "scripts/check_rtl8710bu_wifi_selftest_no_mac.py",
+      "sha256": "2efbbbf64fe76ac77cb8dc30683d5523e0cb1ed85638caefdc6bbae13a0ca9b4",
+      "bytes": 17030
+    },
+    {
+      "path": "scripts/inspect_realtek_cdrom.py",
+      "sha256": "933e8778f4035459b3aa4d0822472a9abe0fa6935bdaeaf8718cf7d391103e87",
+      "bytes": 9167
+    },
+    {
+      "path": "scripts/inspect_rtl8710bu.py",
+      "sha256": "6fbb8288e2614e806ff183b8af9cd244da5050f1333fa3abf84d7b520a05322a",
+      "bytes": 8615
+    },
+    {
+      "path": "scripts/install_rtl8710bu_network_bank_b.py",
+      "sha256": "ea75cbb882d9e31861316223be449e277f39693c4d76b47842ff459c1f2c9963",
+      "bytes": 12574
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_autostart_storage.py",
+      "sha256": "911a54b33df7449f2686348ec4625357e1104a310f643c6aff0b609605ec43a5",
+      "bytes": 13293
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_bank_c.py",
+      "sha256": "518cefa3ef05398552e9227229f851cb35f443a3e07027c2d53aaca81273ae60",
+      "bytes": 13422
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_cold_storage.py",
+      "sha256": "89fd10f69ef2add9bfce4e731c81312f78661675cace6bb91d9c5845a316725d",
+      "bytes": 8120
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_guard_storage.py",
+      "sha256": "3508153def750ee093bcba4bf6f351d0c027ba8b2084eda46050948afcd6721e",
+      "bytes": 6598
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_neutral_storage.py",
+      "sha256": "8c5700ceb83598f0d832aa04a6f429de270f9f9eed2a93aaf57ed1267855c37c",
+      "bytes": 9449
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_retry_storage.py",
+      "sha256": "312d34da6229c3ab5c898742e6e22674f5d2e873b05e75faa93ca7d86c987658",
+      "bytes": 9539
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_vfs_storage.py",
+      "sha256": "bbbf7669d436eeb407f72197ea7cbbb677788e2d08fdefdf834d31c5e741b6db",
+      "bytes": 8301
+    },
+    {
+      "path": "scripts/install_rtl8710bu_owner_wake_storage.py",
+      "sha256": "4e9f4e37c861401c0d2393313ad6a57edecbce8b269703ad25e4c0b9b89370e6",
+      "bytes": 8794
+    },
+    {
+      "path": "scripts/install_rtl8710bu_scan_safe_storage.py",
+      "sha256": "960cd12eaf10d472030ed5d71ad6a3465026bcf63a3c0179ca65d6a913ffd915",
+      "bytes": 14736
+    },
+    {
+      "path": "scripts/install_rtl8710bu_scan_storage.py",
+      "sha256": "8ab3512f6893ed9f6937adce3d98aa8c745814b1ef442a7b93ef2d5225b3e588",
+      "bytes": 14684
+    },
+    {
+      "path": "scripts/install_rtl8710bu_stage2.py",
+      "sha256": "a2c075ffdf02a724ef3f3e32e65abd7ab7525e6b1e29a3d21748c19c6b89ccc7",
+      "bytes": 13114
+    },
+    {
+      "path": "scripts/migrate_rtl8710bu_resident.py",
+      "sha256": "d28529bd01f43c836946bec6954d821c4774d225aae0d9232c861accf7775b95",
+      "bytes": 14162
+    },
+    {
+      "path": "scripts/prepare_rtl8710bu_device_config_pages.py",
+      "sha256": "4b86d044430c1e4f7a725fb033786e7ca9cb0b98e1310c088d65269e9c92008c",
+      "bytes": 7608
+    },
+    {
+      "path": "scripts/prepare_windows_mce_browser.py",
+      "sha256": "04c3c23ed668df5ca2d7cfe9465260adef75575e5865769724678908320ee391",
+      "bytes": 3069
+    },
+    {
+      "path": "scripts/probe_rtl8710bu_ram.py",
+      "sha256": "dcbe3be8e2781502683c540c916472f36cef3f6e5c553e7bca645f8b08ef773c",
+      "bytes": 11702
+    },
+    {
+      "path": "scripts/record_windows_acceptance.mjs",
+      "sha256": "6d702635acadc786307e9d1e91fd5ff45cde3a90b1524da2ac9717a465853e0d",
+      "bytes": 3313
+    },
+    {
+      "path": "scripts/rtl8710bu_selector.py",
+      "sha256": "45bcea4af38071eb32c19453d037ddccf2fae9baf1d2dd4a69270b5781e1b9ba",
+      "bytes": 2017
+    },
+    {
+      "path": "scripts/rtl8710bu_transport.py",
+      "sha256": "82f6514be9806f762c1e2c5e8f3831fbc7a452e19a467897d50307acc0a2d7d9",
+      "bytes": 7219
+    },
+    {
+      "path": "scripts/rtl8710bu_usb_context.py",
+      "sha256": "658153a3c564195d4f11ea4d87dad5a1c80b2ce58d7f41dfb6ab90605a716bcd",
+      "bytes": 3569
+    },
+    {
+      "path": "scripts/serve_windows_acceptance.py",
+      "sha256": "d13d92cc33faa759e5e6c659abe268d9c4e803a59a7765d7989492a81210ee4a",
+      "bytes": 1137
+    },
+    {
+      "path": "scripts/test_rtl8710bu_flash.py",
+      "sha256": "be81606dee9172318518de430a351f571dc1329e76cd3583c67386afefb7a878",
+      "bytes": 9177
+    },
+    {
+      "path": "scripts/test_rtl8710bu_neutral_retry_upgrade.py",
+      "sha256": "52966e940a7a285114ce6399f67617d772bdd532ec3d713ddfef0d335105d2e8",
+      "bytes": 4670
+    },
+    {
+      "path": "scripts/test_rtl8710bu_neutral_upgrade.py",
+      "sha256": "656376583223ab13d06b4678274c173282ee731dd620f09eb758bce2c4dca884",
+      "bytes": 4668
+    },
+    {
+      "path": "scripts/trace_rtl8710bu_ack_nak.py",
+      "sha256": "ec5a272befb3f467c32c72c8e55c9d5307355d2b2d6fc710342dbcdf29d374a1",
+      "bytes": 9526
+    },
+    {
+      "path": "scripts/trace_rtl8710bu_usb.py",
+      "sha256": "d0a6fb46da66cc7690d3844b3b36b4f1fcff8d97d6d39dba6c1bfc970a64f560",
+      "bytes": 8961
+    },
+    {
+      "path": "scripts/windows_acceptance_cdp.mjs",
+      "sha256": "563cf8d3ba4ab82de07fe107cc8d2d3e19fd7cc0ee918f7c1ec5fb229d250112",
+      "bytes": 3093
+    },
+    {
+      "path": "scripts/windows_acceptance_pointer.mjs",
+      "sha256": "84be75909d8c6c12905c76fe13ea8526d3e291fd5d5882ccbfacbe9bf94d0158",
+      "bytes": 2474
+    },
+    {
+      "path": "tools/check_portable.py",
+      "sha256": "583b40f50c1cbb341ffae8c91b3ecbd9b22e59dacb74e4e0a4f35f54e05a2843",
+      "bytes": 3225
+    }
+  ]
+}

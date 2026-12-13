@@ -1,0 +1,2 @@
+# Preserve the exact pinned upstream Linux verification sources.
+research/realtek-usb-wifi/usb-hid/deep-pass/sources/* whitespace=-blank-at-eof

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网卡键鼠验收</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:860px;margin:36px auto;padding:0 20px;color:#172330;background:#f5f7fa}
+h1{font-size:28px}section{background:white;border:1px solid #dce3eb;border-radius:12px;margin:20px 0;padding:22px}
+textarea{box-sizing:border-box;width:100%;font:24px/1.7 monospace;min-height:110px;border:2px solid #9baebe;border-radius:8px;padding:10px}
+button{font:inherit;padding:10px 18px;border:1px solid #94a6b6;border-radius:8px;background:white;margin-right:8px;cursor:pointer}
+#pad{height:220px;border:2px dashed #9baebe;border-radius:10px;display:grid;place-items:center;touch-action:none;user-select:none}
+.ok{color:#087a48}.pending{color:#725000}pre{font:14px/1.5 monospace;white-space:pre-wrap;max-height:200px;overflow:auto}
+</style>
+<h1>网卡键鼠验收</h1>
+<p>此页面可直接从文件打开，不连接服务器。在目标电脑打开页面，开始记录后让输入框获得焦点。</p>
+<button id="start">开始记录</button><button id="export">结束并导出记录</button>
+<section>
+<strong>键盘</strong>
+<p>开始记录后，让 Agent 输入 <code>wifi-test</code>，随后释放全部按键。</p>
+<textarea id="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="键盘验收输入框"></textarea>
+<p id="keyboard" class="pending">等待输入</p>
+</section>
+<section>
+<strong>鼠标</strong>
+<p>将指针放入下方区域，让 Agent 移动指针，并分别按下、释放左右键。</p>
+<div id="pad">鼠标测试区域</div>
+<p id="mouse" class="pending">等待鼠标事件</p>
+</section>
+<section><strong>事件记录</strong><pre id="events">尚未开始</pre></section>
+<script>
+'use strict';
+let active=false, events=[], held=new Set(), moves=0, down=new Set(), up=new Set();
+let heldButtons=new Set(), unpairedButtons=new Map(), mousePairs=new Set();
+let started=null, blurCount=0, lastMove=null;
+const field=document.querySelector('#text'), pad=document.querySelector('#pad');
+function record(type,data){
+  if(!active)return;
+  events.push({ms:Math.round(performance.now()-started),type,...data});
+  if(events.length>1000)events.shift();
+  document.querySelector('#events').textContent=events.slice(-10).map(e=>JSON.stringify(e)).join('\n');
+}
+function refresh(){
+  const keyDone=field.value==='wifi-test'&&held.size===0;
+  document.querySelector('#keyboard').textContent=`输入：${JSON.stringify(field.value)}；未释放按键：${held.size}`+(keyDone?'；本项通过':'');
+  document.querySelector('#keyboard').className=keyDone?'ok':'pending';
+  const mouseDone=mousePassed();
+  document.querySelector('#mouse').textContent=`移动事件：${moves}；左右键完整按下/释放：${[0,2].filter(b=>mousePairs.has(b)).length}/2；当前按住：${heldButtons.size}；未配对按下：${[...unpairedButtons.values()].reduce((a,b)=>a+b,0)}`+(mouseDone?'；本项通过':'');
+  document.querySelector('#mouse').className=mouseDone?'ok':'pending';
+}
+function mousePassed(){
+  return moves>0&&[0,2].every(b=>mousePairs.has(b))&&heldButtons.size===0&&unpairedButtons.size===0;
+}
+function reconcileButtons(e,source){
+  // PointerEvent.buttons uses bit1 for right and bit2 for middle, unlike button.
+  const observed=new Set([[0,1],[2,2],[1,4],[3,8],[4,16]].filter(([,bit])=>e.buttons&bit).map(([button])=>button));
+  for(const button of observed)if(!heldButtons.has(button)&&source!=='pointerdown'&&!unpairedButtons.has(button)){
+    unpairedButtons.set(button,1);down.add(button);
+    record('reconciled_button_down',{button,source,buttons:e.buttons});
+  }
+  if(observed.size!==heldButtons.size||[...observed].some(b=>!heldButtons.has(b)))
+    record('button_state_reconcile',{source,previous:[...heldButtons],current:[...observed],buttons:e.buttons});
+  // A state-only disappearance/cancel is not a paired pointerup. Keep its
+  // unmatched press until an actual release is seen or a new test is started.
+  heldButtons=observed;
+}
+document.querySelector('#start').onclick=()=>{
+  events=[];held.clear();down.clear();up.clear();heldButtons.clear();unpairedButtons.clear();mousePairs.clear();moves=0;blurCount=0;lastMove=null;
+  field.value='';started=performance.now();active=true;record('start',{});refresh();field.focus();
+};
+for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
+  if(!active)return;
+  if(type==='keydown')held.add(e.code);else held.delete(e.code);
+  record(type,{code:e.code,key:e.key,repeat:e.repeat,trusted:e.isTrusted});refresh();
+});
+field.addEventListener('input',refresh);
+pad.addEventListener('pointermove',e=>{
+  if(!active)return;moves++;lastMove={x:e.clientX,y:e.clientY};
+  reconcileButtons(e,'pointermove');record('pointermove',{...lastMove,dx:e.movementX,dy:e.movementY,buttons:e.buttons,trusted:e.isTrusted});refresh();
+});
+for(const type of ['pointerdown','pointerup'])pad.addEventListener(type,e=>{
+  if(!active)return;
+  if(type==='pointerdown'){
+    down.add(e.button);unpairedButtons.set(e.button,(unpairedButtons.get(e.button)||0)+1);pad.setPointerCapture(e.pointerId);
+  }else{
+    const pending=unpairedButtons.get(e.button)||0;
+    if(pending){up.add(e.button);mousePairs.add(e.button);if(pending===1)unpairedButtons.delete(e.button);else unpairedButtons.set(e.button,pending-1);}
+    else record('unpaired_button_up',{button:e.button,buttons:e.buttons});
+  }
+  reconcileButtons(e,type);record(type,{button:e.button,buttons:e.buttons,trusted:e.isTrusted});refresh();
+});
+pad.addEventListener('pointercancel',e=>{if(active){reconcileButtons(e,'pointercancel');record('pointercancel',{button:e.button,buttons:e.buttons,pointerId:e.pointerId});refresh();}});
+pad.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',()=>{if(active){blurCount++;record('focus_lost',{});}});
+document.querySelector('#export').onclick=()=>{
+  if(started===null)return;
+  record('stop',{});active=false;
+  const data={timestamp:new Date().toISOString(),typed:field.value,heldKeys:[...held],
+    keyboardPassed:field.value==='wifi-test'&&held.size===0,
+    mousePassed:mousePassed(),heldButtons:[...heldButtons],unpairedButtons:Object.fromEntries(unpairedButtons),mousePairs:[...mousePairs],blurCount,events,
+    evidenceScope:'本记录保存目标电脑的浏览器键鼠事件，与设备、发送端和断电验收日志配对。'};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='wifi-mce-input-test.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script>
+</html>

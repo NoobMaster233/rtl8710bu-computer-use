@@ -1,0 +1,21 @@
+{
+  "scope": "v20 source before neutral resend; preserves installed35a528f9 build",
+  "files": [
+    {
+      "path": "firmware/rtl8710bu-usb-hid/mce/build_runtime_probe.py",
+      "sha256": "a6fcfedb324dd553fe02daf0216423aa4e74cb3e4b57fb90d28c42fe28d5c18a"
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/src/mce_input.c",
+      "sha256": "917042c1a262b96723bd83c59992c7dfff68651d53cab2da8a311a01bd00dce8"
+    },
+    {
+      "path": "firmware/rtl8710bu-wifi-hid/include/mce_input.h",
+      "sha256": "3ece643f5cca48b2322a9478429d43dc67a44f5b4a9414deef37f892048f400b"
+    },
+    {
+      "path": "firmware/rtl8710bu-boot/owner-autostart/build_stage2.py",
+      "sha256": "c948771c3d2d64fedf690706a5e02a76ab555048a3eeb1a2252d7ace947a6887"
+    }
+  ]
+}

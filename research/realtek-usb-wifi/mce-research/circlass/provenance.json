@@ -1,0 +1,21 @@
+{
+  "index_url": "https://winbindex.m417z.com/data/by_filename_compressed/circlass.sys.json.gz",
+  "url": "https://msdl.microsoft.com/download/symbols/circlass.sys/A177EAD416000/circlass.sys",
+  "sha256": "443f128cdd3d22c9a9f6201c432cfc6d4888c7f589b0eb32f022b71e8271db9c",
+  "fileInfo": {
+    "md5": "48a97ef9bc7e5c6a062a2e462b32be8a",
+    "sha1": "1edb9d3bbe4f59e4e1f38e16aea9c87fc33d0e6d",
+    "sha256": "443f128cdd3d22c9a9f6201c432cfc6d4888c7f589b0eb32f022b71e8271db9c",
+    "size": 90112,
+    "machineType": 34404,
+    "timestamp": 2708990676,
+    "virtualSize": 90112,
+    "signingStatus": "Signed",
+    "signatureType": "Catalog file",
+    "description": "Consumer IR Class Driver for eHome",
+    "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+  },
+  "executed_on_windows": false,
+  "pdb_url": "https://msdl.microsoft.com/download/symbols/circlass.pdb/E4D4EEAA5027725CFB183B7B7269EBBB1/circlass.pdb",
+  "pdb_sha256": "3fc8ab7ea6f5d0a1b94650d3ae7b8cca72eb5e7fd9c034dafd92736826dd357e"
+}

@@ -1,0 +1,39 @@
+{
+  "keyboard": {
+    "AllowSimultaneousKeys": "0x00000001",
+    "BitOrder": "MSBFirst",
+    "CodeMaxBits": "0x00000020",
+    "CodeMinBits": "0x00000020",
+    "DecoderID": "0x00000006",
+    "DecoderName": "MCIR Standard Keyboard 32-bit",
+    "DecoderType": "BiPhase",
+    "HasRepeatData": "0x00000001",
+    "MaxRepeatPauseInterval": "0x00013880",
+    "MaxRepeatTimeout": "0x0003D090",
+    "OnePatternMax": "450 -150",
+    "OnePatternMin": "150 -450",
+    "RepeatPrefixPatternMax": "2900 -100 500 -150 800 -450 450 -150 450",
+    "RepeatPrefixPatternMin": "2300 -350 200 -450 450 -800 200 -450 200",
+    "ZeroPatternMax": "-150 450",
+    "ZeroPatternMin": "-450 150"
+  },
+  "mouse": {
+    "AllowSimultaneousKeys": "0x00000001",
+    "BitOrder": "MSBFirst",
+    "CodeMaxBits": "0x0000001D",
+    "CodeMinBits": "0x0000001D",
+    "DecoderID": "0x00000008",
+    "DecoderName": "MCIR Three Button Mouse 29-bit",
+    "DecoderType": "BiPhase",
+    "HasRepeatData": "0x00000001",
+    "MaxRepeatPauseInterval": "0x00013880",
+    "MaxRepeatTimeout": "0x0003D090",
+    "OnePatternMax": "450 -150",
+    "OnePatternMin": "150 -450",
+    "RepeatPrefixPatternMax": "2900 -100 450 -150 450 -150 450 -150 750 -150",
+    "RepeatPrefixPatternMin": "2300 -450 150 -450 150 -450 150 -450 450 -450",
+    "SuppressRepeatPacketFilter": "0x00000001",
+    "ZeroPatternMax": "-150 450",
+    "ZeroPatternMin": "-450 150"
+  }
+}

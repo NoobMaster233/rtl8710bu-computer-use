@@ -1,0 +1,21 @@
+{
+  "index_url": "https://winbindex.m417z.com/data/by_filename_compressed/hidir.sys.json.gz",
+  "url": "https://msdl.microsoft.com/download/symbols/hidir.sys/2036195514000/hidir.sys",
+  "sha256": "967edda02ea047bf5f6689787fd7e74bfc16435ec5dd2c1c8e8f6c6eadd5dade",
+  "fileInfo": {
+    "md5": "438191e5fd42c86e9cc585f76af9c1fb",
+    "sha1": "65a5a832ca6307a004b32b5b21ed343eab047552",
+    "sha256": "967edda02ea047bf5f6689787fd7e74bfc16435ec5dd2c1c8e8f6c6eadd5dade",
+    "size": 81920,
+    "machineType": 34404,
+    "timestamp": 540416341,
+    "virtualSize": 81920,
+    "signingStatus": "Signed",
+    "signatureType": "Catalog file",
+    "description": "Infrared Miniport Driver for Input Devices",
+    "version": "10.0.26100.1150 (WinBuild.160101.0800)"
+  },
+  "pdb_url": "https://msdl.microsoft.com/download/symbols/hidir.pdb/494F5A1CE416390E7F10EBEE884572901/hidir.pdb",
+  "pdb_sha256": "53790fdfd7f9460a07d989a476f9d48a90997d7e1d70f9b51805ee97c8c1381e",
+  "executed": false
+}

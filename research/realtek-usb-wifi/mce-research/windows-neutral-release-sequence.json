@@ -1,0 +1,19 @@
+{
+  "result": "pass",
+  "native_instruction_model": true,
+  "hardware_changed": false,
+  "cause": "End-of-stream DecoderReset clears the previous code to0 while AllowSimultaneousKeys retains active state; Keypress suppresses the following all-zero code as equal.",
+  "old_zero_release_reports_added": 0,
+  "candidate_neutral_body": "0x3e000000",
+  "candidate_reports_added": 1,
+  "candidate_actual_HID_report": "05000000",
+  "continuous_zero_release_reports_added": 1,
+  "native_functions": [
+    "ProcessRLCPiece",
+    "DecoderReset",
+    "Keypress",
+    "HidIrReadCompletion",
+    "IsCheckSumValid"
+  ],
+  "candidate_semantics": "DataMask00FFFFFF removes marker bit29; five Hamming bits are recomputed from the full E0FFFFFF word mask."
+}

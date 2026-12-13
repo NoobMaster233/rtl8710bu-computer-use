@@ -1,0 +1,762 @@
+[
+  {
+    "key": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\HidIr\\Remotes\\745a17a0-74d3-11d0-b6fe-00a0c90f57dc",
+    "values": [
+      {
+        "name": "CheckSumOperation",
+        "valueType": "REG_DWORD",
+        "value": "0x00000001"
+      },
+      {
+        "name": "CheckSumResultsMasks",
+        "valueType": "REG_BINARY",
+        "value": "0000001F00000000"
+      },
+      {
+        "name": "CheckSumResultsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "18"
+      },
+      {
+        "name": "CheckSumWordsMasks",
+        "valueType": "REG_BINARY",
+        "value": "FFFFFFE000000000"
+      },
+      {
+        "name": "CheckSumWordsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "00"
+      },
+      {
+        "name": "CodeBitLen",
+        "valueType": "REG_DWORD",
+        "value": "0x00000020"
+      },
+      {
+        "name": "CodeMatchMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeMatchValue",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum0",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum1",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum2",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum3",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNumMask",
+        "valueType": "REG_DWORD",
+        "value": "0xE0000000"
+      },
+      {
+        "name": "CodeSetNumShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001D"
+      },
+      {
+        "name": "DataMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00FFFFFF"
+      },
+      {
+        "name": "DataShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "DecoderID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000006"
+      },
+      {
+        "name": "EnableDebounce",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "EnablePassThrough",
+        "valueType": "REG_DWORD",
+        "value": "0x00000005"
+      },
+      {
+        "name": "RemoteName",
+        "valueType": "REG_SZ",
+        "value": "MCIR Standard Keyboard Remote"
+      },
+      {
+        "name": "ReportDescriptor",
+        "valueType": "REG_BINARY",
+        "value": "05010906A1018505050719E029E71500250175019508810219002991150026FF00750895028100C0"
+      },
+      {
+        "name": "ReportLength",
+        "valueType": "REG_DWORD",
+        "value": "0x00000004"
+      },
+      {
+        "name": "ReportMappingTable",
+        "valueType": "REG_BINARY",
+        "value": "0000000005000000"
+      }
+    ]
+  },
+  {
+    "key": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\HidIr\\Remotes\\745a17a0-74d3-11d0-b6fe-00a0c90f57dd",
+    "values": [
+      {
+        "name": "CheckSumOperation",
+        "valueType": "REG_DWORD",
+        "value": "0x00000001"
+      },
+      {
+        "name": "CheckSumResultsMasks",
+        "valueType": "REG_BINARY",
+        "value": "0000001F00000000"
+      },
+      {
+        "name": "CheckSumResultsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "18"
+      },
+      {
+        "name": "CheckSumWordsMasks",
+        "valueType": "REG_BINARY",
+        "value": "FFFFFFE000000000"
+      },
+      {
+        "name": "CheckSumWordsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "00"
+      },
+      {
+        "name": "CodeBitLen",
+        "valueType": "REG_DWORD",
+        "value": "0x00000020"
+      },
+      {
+        "name": "CodeMatchMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeMatchValue",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum0",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum1",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum2",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum3",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNumMask",
+        "valueType": "REG_DWORD",
+        "value": "0xE0000000"
+      },
+      {
+        "name": "CodeSetNumShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001D"
+      },
+      {
+        "name": "DataMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00FFFFFF"
+      },
+      {
+        "name": "DataShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "DecoderID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000007"
+      },
+      {
+        "name": "EnableDebounce",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "EnablePassThrough",
+        "valueType": "REG_DWORD",
+        "value": "0x00000006"
+      },
+      {
+        "name": "ForceUniqueReport",
+        "valueType": "REG_DWORD",
+        "value": "0x00000001"
+      },
+      {
+        "name": "RemoteName",
+        "valueType": "REG_SZ",
+        "value": "MCIR Japanese Keyboard Remote"
+      },
+      {
+        "name": "ReportDescriptor",
+        "valueType": "REG_BINARY",
+        "value": "05010906A1018506050719E029E71500250175019508810219002998150026FF00750895028100C0"
+      },
+      {
+        "name": "ReportLength",
+        "valueType": "REG_DWORD",
+        "value": "0x00000004"
+      },
+      {
+        "name": "ReportMappingTable",
+        "valueType": "REG_BINARY",
+        "value": "0000000006000000"
+      }
+    ]
+  },
+  {
+    "key": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\HidIr\\Remotes\\745a17a0-74d3-11d0-b6fe-00a0c90f57de",
+    "values": [
+      {
+        "name": "CheckSumOperation",
+        "valueType": "REG_DWORD",
+        "value": "0x00000002"
+      },
+      {
+        "name": "CheckSumResultsMasks",
+        "valueType": "REG_BINARY",
+        "value": "0000E003000000001F00000000000000"
+      },
+      {
+        "name": "CheckSumResultsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "1500"
+      },
+      {
+        "name": "CheckSumWordsMasks",
+        "valueType": "REG_BINARY",
+        "value": "E0FF1F1C00000000"
+      },
+      {
+        "name": "CheckSumWordsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "00"
+      },
+      {
+        "name": "CodeBitLen",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001D"
+      },
+      {
+        "name": "CodeMatchMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeMatchValue",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum0",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum1",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum2",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum3",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNumMask",
+        "valueType": "REG_DWORD",
+        "value": "0x1C000000"
+      },
+      {
+        "name": "CodeSetNumShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001A"
+      },
+      {
+        "name": "DataMask",
+        "valueType": "REG_DWORD",
+        "value": "0x001FFFE0"
+      },
+      {
+        "name": "DataShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x00000005"
+      },
+      {
+        "name": "DecoderID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000008"
+      },
+      {
+        "name": "EnableDebounce",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "EnablePassThrough",
+        "valueType": "REG_DWORD",
+        "value": "0x00000007"
+      },
+      {
+        "name": "RemoteName",
+        "valueType": "REG_SZ",
+        "value": "MCIR Three Button Mouse Remote"
+      },
+      {
+        "name": "ReportDescriptor",
+        "valueType": "REG_BINARY",
+        "value": "05010901A10185070509190129021500250175019502810205010930093115C1253F750795028106C0"
+      },
+      {
+        "name": "ReportLength",
+        "valueType": "REG_DWORD",
+        "value": "0x00000003"
+      },
+      {
+        "name": "ReportMappingTable",
+        "valueType": "REG_BINARY",
+        "value": "00000000070000"
+      }
+    ]
+  },
+  {
+    "key": "HKEY_LOCAL_MACHINE\\SYSTEM\\DriverDatabase\\DriverPackages\\hidir.inf_amd64_6f954ac54df742ae\\Configurations\\HIDIR_Inst.NT\\Services\\HidIr\\Remotes\\745a17a0-74d3-11d0-b6fe-00a0c90f57dc",
+    "values": [
+      {
+        "name": "CheckSumOperation",
+        "valueType": "REG_DWORD",
+        "value": "0x00000001"
+      },
+      {
+        "name": "CheckSumResultsMasks",
+        "valueType": "REG_BINARY",
+        "value": "0000001F00000000"
+      },
+      {
+        "name": "CheckSumResultsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "18"
+      },
+      {
+        "name": "CheckSumWordsMasks",
+        "valueType": "REG_BINARY",
+        "value": "FFFFFFE000000000"
+      },
+      {
+        "name": "CheckSumWordsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "00"
+      },
+      {
+        "name": "CodeBitLen",
+        "valueType": "REG_DWORD",
+        "value": "0x00000020"
+      },
+      {
+        "name": "CodeMatchMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeMatchValue",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum0",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum1",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum2",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum3",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNumMask",
+        "valueType": "REG_DWORD",
+        "value": "0xE0000000"
+      },
+      {
+        "name": "CodeSetNumShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001D"
+      },
+      {
+        "name": "DataMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00FFFFFF"
+      },
+      {
+        "name": "DataShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "DecoderID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000006"
+      },
+      {
+        "name": "EnableDebounce",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "EnablePassThrough",
+        "valueType": "REG_DWORD",
+        "value": "0x00000005"
+      },
+      {
+        "name": "RemoteName",
+        "valueType": "REG_SZ",
+        "value": "MCIR Standard Keyboard Remote"
+      },
+      {
+        "name": "ReportDescriptor",
+        "valueType": "REG_BINARY",
+        "value": "05010906A1018505050719E029E71500250175019508810219002991150026FF00750895028100C0"
+      },
+      {
+        "name": "ReportLength",
+        "valueType": "REG_DWORD",
+        "value": "0x00000004"
+      },
+      {
+        "name": "ReportMappingTable",
+        "valueType": "REG_BINARY",
+        "value": "0000000005000000"
+      }
+    ]
+  },
+  {
+    "key": "HKEY_LOCAL_MACHINE\\SYSTEM\\DriverDatabase\\DriverPackages\\hidir.inf_amd64_6f954ac54df742ae\\Configurations\\HIDIR_Inst.NT\\Services\\HidIr\\Remotes\\745a17a0-74d3-11d0-b6fe-00a0c90f57dd",
+    "values": [
+      {
+        "name": "CheckSumOperation",
+        "valueType": "REG_DWORD",
+        "value": "0x00000001"
+      },
+      {
+        "name": "CheckSumResultsMasks",
+        "valueType": "REG_BINARY",
+        "value": "0000001F00000000"
+      },
+      {
+        "name": "CheckSumResultsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "18"
+      },
+      {
+        "name": "CheckSumWordsMasks",
+        "valueType": "REG_BINARY",
+        "value": "FFFFFFE000000000"
+      },
+      {
+        "name": "CheckSumWordsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "00"
+      },
+      {
+        "name": "CodeBitLen",
+        "valueType": "REG_DWORD",
+        "value": "0x00000020"
+      },
+      {
+        "name": "CodeMatchMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeMatchValue",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum0",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum1",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum2",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum3",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNumMask",
+        "valueType": "REG_DWORD",
+        "value": "0xE0000000"
+      },
+      {
+        "name": "CodeSetNumShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001D"
+      },
+      {
+        "name": "DataMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00FFFFFF"
+      },
+      {
+        "name": "DataShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "DecoderID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000007"
+      },
+      {
+        "name": "EnableDebounce",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "EnablePassThrough",
+        "valueType": "REG_DWORD",
+        "value": "0x00000006"
+      },
+      {
+        "name": "ForceUniqueReport",
+        "valueType": "REG_DWORD",
+        "value": "0x00000001"
+      },
+      {
+        "name": "RemoteName",
+        "valueType": "REG_SZ",
+        "value": "MCIR Japanese Keyboard Remote"
+      },
+      {
+        "name": "ReportDescriptor",
+        "valueType": "REG_BINARY",
+        "value": "05010906A1018506050719E029E71500250175019508810219002998150026FF00750895028100C0"
+      },
+      {
+        "name": "ReportLength",
+        "valueType": "REG_DWORD",
+        "value": "0x00000004"
+      },
+      {
+        "name": "ReportMappingTable",
+        "valueType": "REG_BINARY",
+        "value": "0000000006000000"
+      }
+    ]
+  },
+  {
+    "key": "HKEY_LOCAL_MACHINE\\SYSTEM\\DriverDatabase\\DriverPackages\\hidir.inf_amd64_6f954ac54df742ae\\Configurations\\HIDIR_Inst.NT\\Services\\HidIr\\Remotes\\745a17a0-74d3-11d0-b6fe-00a0c90f57de",
+    "values": [
+      {
+        "name": "CheckSumOperation",
+        "valueType": "REG_DWORD",
+        "value": "0x00000002"
+      },
+      {
+        "name": "CheckSumResultsMasks",
+        "valueType": "REG_BINARY",
+        "value": "0000E003000000001F00000000000000"
+      },
+      {
+        "name": "CheckSumResultsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "1500"
+      },
+      {
+        "name": "CheckSumWordsMasks",
+        "valueType": "REG_BINARY",
+        "value": "E0FF1F1C00000000"
+      },
+      {
+        "name": "CheckSumWordsShiftBits",
+        "valueType": "REG_BINARY",
+        "value": "00"
+      },
+      {
+        "name": "CodeBitLen",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001D"
+      },
+      {
+        "name": "CodeMatchMask",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeMatchValue",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum0",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum1",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum2",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNum3",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "CodeSetNumMask",
+        "valueType": "REG_DWORD",
+        "value": "0x1C000000"
+      },
+      {
+        "name": "CodeSetNumShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x0000001A"
+      },
+      {
+        "name": "DataMask",
+        "valueType": "REG_DWORD",
+        "value": "0x001FFFE0"
+      },
+      {
+        "name": "DataShiftBits",
+        "valueType": "REG_DWORD",
+        "value": "0x00000005"
+      },
+      {
+        "name": "DecoderID",
+        "valueType": "REG_DWORD",
+        "value": "0x00000008"
+      },
+      {
+        "name": "EnableDebounce",
+        "valueType": "REG_DWORD",
+        "value": "0x00000000"
+      },
+      {
+        "name": "EnablePassThrough",
+        "valueType": "REG_DWORD",
+        "value": "0x00000007"
+      },
+      {
+        "name": "RemoteName",
+        "valueType": "REG_SZ",
+        "value": "MCIR Three Button Mouse Remote"
+      },
+      {
+        "name": "ReportDescriptor",
+        "valueType": "REG_BINARY",
+        "value": "05010901A10185070509190129021500250175019502810205010930093115C1253F750795028106C0"
+      },
+      {
+        "name": "ReportLength",
+        "valueType": "REG_DWORD",
+        "value": "0x00000003"
+      },
+      {
+        "name": "ReportMappingTable",
+        "valueType": "REG_BINARY",
+        "value": "00000000070000"
+      }
+    ]
+  }
+]
