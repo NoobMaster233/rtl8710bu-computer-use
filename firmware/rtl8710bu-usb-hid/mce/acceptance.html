@@ -4,29 +4,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>网卡键鼠验收</title>
 <style>
-body{font:17px/1.6 system-ui,sans-serif;max-width:860px;margin:36px auto;padding:0 20px;color:#172330;background:#f5f7fa}
-h1{font-size:28px}section{background:white;border:1px solid #dce3eb;border-radius:12px;margin:20px 0;padding:22px}
-textarea{box-sizing:border-box;width:100%;font:24px/1.7 monospace;min-height:110px;border:2px solid #9baebe;border-radius:8px;padding:10px}
-button{font:inherit;padding:10px 18px;border:1px solid #94a6b6;border-radius:8px;background:white;margin-right:8px;cursor:pointer}
-#pad{height:220px;border:2px dashed #9baebe;border-radius:10px;display:grid;place-items:center;touch-action:none;user-select:none}
-.ok{color:#087a48}.pending{color:#725000}pre{font:14px/1.5 monospace;white-space:pre-wrap;max-height:200px;overflow:auto}
+*{box-sizing:border-box}body{font:18px/1.5 "Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;max-width:1280px;margin:30px auto;padding:0 24px;color:#eaf1f5;background:#08151f}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:24px}.eyebrow{font:13px monospace;letter-spacing:2px;color:#6de1c5}h1{font-size:34px;font-weight:600;margin:9px 0}header p{margin:0;color:#94adbd;font-size:16px}.badge{font-size:14px;border:1px solid #31545f;border-radius:30px;padding:10px 18px;color:#6de1c5}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px}.toolbar span{margin-left:auto;color:#93aebd;font-size:16px}
+button{font:inherit;font-size:16px;padding:10px 20px;border:1px solid #335565;border-radius:9px;color:#d8ebf4;background:#122c3a;cursor:pointer}#start{background:#6de1c5;border-color:#6de1c5;color:#082b2b;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:#10232f;border:1px solid #254453;border-radius:16px;padding:24px;box-shadow:0 16px 40px #0002}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cardhead strong{font-size:23px;font-weight:600}.number{font:14px monospace;color:#698b9f}.hint{margin:0 0 16px;color:#9bb5c4;font-size:15px}
+textarea{width:100%;font:32px/1.6 Consolas,monospace;min-height:190px;resize:none;border:1px solid #3b6673;border-radius:10px;padding:18px;color:#eaf6f6;background:#071a26;outline:none}textarea:focus{border-color:#6de1c5}textarea::placeholder{font:18px "Microsoft YaHei UI",sans-serif;color:#637d8e}
+#pad{height:190px;border:1px solid #3b6673;border-radius:10px;display:grid;place-items:center;touch-action:none;user-select:none;position:relative;overflow:hidden;color:#7194a7;background:radial-gradient(ellipse at center,#173b49,#091c28)}#pad.press{border-color:#e7ad73;background:#214950}#cursorDot{display:none;position:absolute;width:15px;height:15px;border:2px solid #d4fff3;background:#6de1c5;box-shadow:0 0 18px #6de1c5;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.result{font-size:16px;margin:17px 0 0;min-height:48px}.ok{color:#6de1c5}.pending{color:#d9b87e}.status{display:flex;gap:14px;align-items:center;margin:22px 0;padding:16px 23px;border-radius:12px;border:1px solid #254453;color:#9bb5c4}.status strong{color:#d5eaf0;font-weight:500}.status code{margin-left:auto;font:17px Consolas,monospace;color:#6de1c5}
+pre{font:13px/1.45 Consolas,monospace;white-space:pre-wrap;height:130px;overflow:auto;margin:0;color:#809ead}.events .cardhead{margin-bottom:12px}.events .cardhead strong{font-size:18px}footer{font-size:13px;color:#637f90;margin-top:18px}
+@media(max-width:900px){body{margin:20px auto}.grid{grid-template-columns:1fr}header{align-items:flex-start}.badge{display:none}.toolbar{flex-wrap:wrap}.toolbar span{width:100%;margin-left:0}}
 </style>
-<h1>网卡键鼠验收</h1>
-<p>此页面可直接从文件打开，不连接服务器。在目标电脑打开页面，开始记录后让输入框获得焦点。</p>
-<button id="start">开始记录</button><button id="export">结束并导出记录</button>
-<section>
-<strong>键盘</strong>
-<p>开始记录后，让 Agent 输入 <code>wifi-test</code>，随后释放全部按键。</p>
-<textarea id="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="键盘验收输入框"></textarea>
-<p id="keyboard" class="pending">等待输入</p>
-</section>
-<section>
-<strong>鼠标</strong>
-<p>将指针放入下方区域，让 Agent 移动指针，并分别按下、释放左右键。</p>
-<div id="pad">鼠标测试区域</div>
-<p id="mouse" class="pending">等待鼠标事件</p>
-</section>
-<section><strong>事件记录</strong><pre id="events">尚未开始</pre></section>
+<header><div><div class="eyebrow">RTL8710BU / PHYSICAL COMPUTER USE</div><h1>无线网卡 · 实机键鼠验收</h1><p>Wi-Fi 接收认证指令 → 网卡固件执行 → Windows USB 输入</p></div><div class="badge">实机 · 脚本验收</div></header>
+<div class="toolbar"><button id="start">开始本轮验收</button><button id="export">结束并导出记录</button><span>记录文字、移动、点击与释放</span></div>
+<div class="grid">
+<section class="card"><div class="cardhead"><strong>键盘输入</strong><span class="number">01 / KEYBOARD</span></div><p class="hint">输入 wifi-test，随后释放全部按键</p><textarea id="text" placeholder="等待网卡输入" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="键盘验收输入框"></textarea><p id="keyboard" class="result pending">等待输入</p></section>
+<section class="card"><div class="cardhead"><strong>鼠标动作</strong><span class="number">02 / MOUSE</span></div><p class="hint">在区域内移动，并完整按下、松开左右键</p><div id="pad">鼠标测试区域<span id="cursorDot"></span></div><p id="mouse" class="result pending">等待鼠标事件</p></section>
+</div>
+<div class="status"><strong>当前按键状态</strong><span>释放后恢复中性</span><code id="heldState">尚未开始</code></div>
+<section class="card events"><div class="cardhead"><strong>事件记录</strong><span class="number">BROWSER INPUT EVENTS</span></div><pre id="events">尚未开始</pre></section>
+<footer>本页保存目标电脑窗口收到的事件，与设备认证记录配对验收。可单独保存在本地打开。</footer>
 <script>
 'use strict';
 let active=false, events=[], held=new Set(), moves=0, down=new Set(), up=new Set();
@@ -40,6 +37,8 @@ function record(type,data){
   document.querySelector('#events').textContent=events.slice(-10).map(e=>JSON.stringify(e)).join('\n');
 }
 function refresh(){
+  document.querySelector('#heldState').textContent=held.size?[...held].join(' + '):'全部松开 / 0';
+  pad.classList.toggle('press',heldButtons.size>0);
   const keyDone=field.value==='wifi-test'&&held.size===0;
   document.querySelector('#keyboard').textContent=`输入：${JSON.stringify(field.value)}；未释放按键：${held.size}`+(keyDone?'；本项通过':'');
   document.querySelector('#keyboard').className=keyDone?'ok':'pending';
@@ -66,6 +65,7 @@ function reconcileButtons(e,source){
 document.querySelector('#start').onclick=()=>{
   events=[];held.clear();down.clear();up.clear();heldButtons.clear();unpairedButtons.clear();mousePairs.clear();moves=0;blurCount=0;lastMove=null;
   field.value='';started=performance.now();active=true;record('start',{});refresh();field.focus();
+  document.querySelector('#cursorDot').style.display='none';
 };
 for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
   if(!active)return;
@@ -75,6 +75,8 @@ for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
 field.addEventListener('input',refresh);
 pad.addEventListener('pointermove',e=>{
   if(!active)return;moves++;lastMove={x:e.clientX,y:e.clientY};
+  const box=pad.getBoundingClientRect(),dot=document.querySelector('#cursorDot');
+  dot.style.display='block';dot.style.left=(e.clientX-box.left)+'px';dot.style.top=(e.clientY-box.top)+'px';
   reconcileButtons(e,'pointermove');record('pointermove',{...lastMove,dx:e.movementX,dy:e.movementY,buttons:e.buttons,trusted:e.isTrusted});refresh();
 });
 for(const type of ['pointerdown','pointerup'])pad.addEventListener(type,e=>{

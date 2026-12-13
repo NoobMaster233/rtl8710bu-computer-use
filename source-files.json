@@ -58,8 +58,8 @@
     },
     {
       "path": "export-manifest.json",
-      "sha256": "e62d7c2f31955f007863cc8f1f5301ae41b8c85a4d0edddf19a395181cfbe841",
-      "bytes": 32097
+      "sha256": "51e356f5892487871b5a6f1a3c3e41fdefc014477cce3831e5ffca98db3cc790",
+      "bytes": 32253
     },
     {
       "path": "firmware/rtl8710bu-boot/owner-autostart/build_stage2.py",
@@ -143,8 +143,8 @@
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/acceptance.html",
-      "sha256": "3433a9b91636e4cb42ba37f64dddd4fb98de4766f8bcbd1d46d893ffd7ff8df8",
-      "bytes": 6738
+      "sha256": "63dee5ef244ae26d633163e6ff1e6f6e9f8e2100d6fcb75a433eee57714d47b8",
+      "bytes": 10002
     },
     {
       "path": "firmware/rtl8710bu-usb-hid/mce/build_mailbox.py",
@@ -873,8 +873,8 @@
     },
     {
       "path": "scripts/capture_windows_final_acceptance.py",
-      "sha256": "5b5f23f622798b7722d5746e48d164654b35c1e23bc08d8411e8ce7d7558b396",
-      "bytes": 5968
+      "sha256": "e0dd84451d122d7eb309754bcdabf49078b80fa7385f2907b28adde7417fed13",
+      "bytes": 6582
     },
     {
       "path": "scripts/check_rtl8710bu_kernel_mac.py",
@@ -945,6 +945,11 @@
       "path": "scripts/check_rtl8710bu_wifi_selftest_no_mac.py",
       "sha256": "2efbbbf64fe76ac77cb8dc30683d5523e0cb1ed85638caefdc6bbae13a0ca9b4",
       "bytes": 17030
+    },
+    {
+      "path": "scripts/check_windows_release_stability.py",
+      "sha256": "9b46899b00b8ccbf7f80499f54d0181359fbe4511a724d214a35c05435de2618",
+      "bytes": 4586
     },
     {
       "path": "scripts/inspect_realtek_cdrom.py",

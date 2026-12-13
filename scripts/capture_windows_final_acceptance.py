@@ -54,13 +54,40 @@ def main():
         if not start['focus'] or not start['active']: raise RuntimeError('Test page lacks focus')
         record_log = (args.output/'final-capture.log').open('w')
         recording = subprocess.Popen(['node', str(ROOT/'scripts/record_windows_acceptance.mjs'),
-            str(args.output/'final-demo.mp4'), '25', '--screencast'], stdout=record_log, stderr=subprocess.STDOUT)
-        time.sleep(1.5)
+            str(args.output/'final-demo.mp4'), '27', '--screencast'], stdout=record_log, stderr=subprocess.STDOUT)
+        capture_start=time.monotonic()
+        def until(second):time.sleep(max(0,capture_start+second-time.monotonic()))
+        until(3)
         save('final-keyboard-wire.json', run_phase(client, 'keyboard', sleep=lambda n: time.sleep(max(.18,n))))
         keyboard = browser('snapshot')
         save('final-keyboard-browser.json', keyboard)
         if not keyboard['keyboardPassed']: raise RuntimeError('Real text test failed')
-        time.sleep(.8)
+        pointer = browser('prepare', True)
+        for index in range(20):
+            if not pointer['focus']: raise RuntimeError('Test page lost focus')
+            point, target = pointer['pointer'], pointer['target']
+            if point and abs(point['x']-target['x']) < target['width']*.25 and abs(point['y']-target['y']) < target['height']*.25:
+                break
+            if point is None:
+                dx,dy=[(2,-70),(40,40),(-40,0)][index%3]
+            else:dx,dy=round(target['x']-point['x']),round(target['y']-point['y'])
+            command(MOUSE, struct.pack('Bbb', 0, max(-100,min(100,dx)), max(-100,min(100,dy))))
+            time.sleep(.15)
+            pointer = browser('read', True)
+        else: raise RuntimeError('Physical pointer did not enter test pad')
+        browser('reset', True)
+        until(9)
+        motion=[]
+        for direction in (1,-1):
+            for _ in range(8):
+                motion.append(command(MOUSE,struct.pack('Bbb',0,6*direction,4*direction)))
+                time.sleep(.045)
+        save('final-visible-motion-wire.json',motion)
+        save('final-mouse-wire.json', run_phase(client, 'mouse', sleep=lambda n: time.sleep(max(.18,n))))
+        mouse=browser('snapshot')
+        if not mouse['mousePassed']:raise RuntimeError('Real mouse test failed')
+        browser('text-focus')
+        until(14)
         command(KEYBOARD, bytes((2,0,0,0,0,0,0,0)), 300)
         time.sleep(1)
         auto = browser('snapshot')  # Observe before STATUS or any explicit release.
@@ -72,6 +99,7 @@ def main():
         if auto['heldKeys'] or len(downs)!=1 or not ups:
             raise RuntimeError('Automatic release not observed')
         result['automatic_hold_ms'] = ups[0]['ms']-downs[0]['ms']
+        until(17)
         command(KEYBOARD, bytes((2,0,0,0,0,0,0,0)), 500)
         time.sleep(.15)
         command(RELEASE)
@@ -79,19 +107,6 @@ def main():
         explicit = browser('snapshot')
         if explicit['heldKeys']: raise RuntimeError('Explicit release not observed')
         save('final-explicit-release-browser.json', explicit)
-        pointer = browser('prepare', True)
-        for _ in range(20):
-            if not pointer['focus']: raise RuntimeError('Test page lost focus')
-            point, target = pointer['pointer'], pointer['target']
-            if point and abs(point['x']-target['x']) < target['width']*.35 and abs(point['y']-target['y']) < target['height']*.3:
-                break
-            dx,dy = (2,2) if point is None else (round(target['x']-point['x']), round(target['y']-point['y']))
-            command(MOUSE, struct.pack('Bbb', 0, max(-100,min(100,dx)), max(-100,min(100,dy))))
-            time.sleep(.15)
-            pointer = browser('read', True)
-        else: raise RuntimeError('Physical pointer did not enter test pad')
-        browser('reset', True)
-        save('final-mouse-wire.json', run_phase(client, 'mouse', sleep=lambda n: time.sleep(max(.18,n))))
         time.sleep(1)
         final = browser('snapshot')
         save('final-demo-browser.json', final)
